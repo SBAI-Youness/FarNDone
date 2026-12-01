@@ -49,6 +49,12 @@
 
 ---
 
+## Setup
+
+To install and run FarNDone, follow the **[Setup Guide](docs/SETUP.md)**.
+
+---
+
 ## Monorepo Layout
 
 ```
@@ -59,7 +65,8 @@ FarNDone/
 ├── docs/               # Architecture, Protocol, and Decision records
 │   ├── ARCHITECTURE.md # System architecture, ASCII diagrams, data flows
 │   ├── DECISIONS.md    # Architecture Decision Records (ADRs)
-│   └── PROTOCOL.md     # Full JSON-over-WebSocket protocol specification
+│   ├── PROTOCOL.md     # Full JSON-over-WebSocket protocol specification
+│   └── SETUP.md        # Installation, first connection, and troubleshooting
 ├── .gitignore          # Comprehensive ignore rules for .NET, Android, & IDEs
 ├── CONTRIBUTING.md     # Branching, conventional commits, peer review rules
 └── README.md           # Project overview and navigation
@@ -88,7 +95,7 @@ FarNDone/
 
 ## Documentation Links
 
+- [Setup Guide (SETUP.md)](docs/SETUP.md): Install, run, and connect the phone to the PC, step by step.
 - [Protocol Specification (PROTOCOL.md)](docs/PROTOCOL.md): Exact message formats, ranges, handshake sequences, and error codes.
 - [System Architecture (ARCHITECTURE.md)](docs/ARCHITECTURE.md): Component diagrams, OS abstraction layers, and threading model.
-- [Architectural Decisions (DECISIONS.md)](docs/DECISIONS.md): Justifications for Avalonia, raw WebSockets, `/dev/uinput`, and Java on Android.
 - [Contribution Guidelines (CONTRIBUTING.md)](CONTRIBUTING.md): Git branch conventions, conventional commits, and peer review policy.
