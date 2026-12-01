@@ -1,4 +1,4 @@
-# Setup Guide
+# FarNDone Setup Guide
 
 This guide takes you from a fresh clone to controlling your PC from your phone.
 It takes about 15 minutes the first time. After that, you only need to start the desktop app.
