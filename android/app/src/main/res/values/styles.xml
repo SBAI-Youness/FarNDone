@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable text and button styles, so every screen looks the same.
+     Sizes come from the designs (design pixels / 2 = dp). for reference check the design files present in /assets/canvas -->
+<resources>
+
+    <!-- ===================== Text ===================== -->
+
+    <!-- "FarNDone" on the Connect screen -->
+    <style name="FarNDone.Text.Logo" parent="">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Screen titles: "Trackpad", "Presentation", ... -->
+    <style name="FarNDone.Text.Title" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Normal paragraphs -->
+    <style name="FarNDone.Text.Body" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_body</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+
+    <!-- Small help text -->
+    <style name="FarNDone.Text.Hint" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+
+    <!-- Section headers and field labels: "Saved PCs", "Port" -->
+    <style name="FarNDone.Text.Label" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <!-- AppCompat reads this one first, so both must be set -->
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Any semi-bold text (size and color set on the view) -->
+    <style name="FarNDone.Text.SemiBold" parent="">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="fontFamily">@font/inter_semibold</item>
+    </style>
+
+    <!-- ===================== Buttons ===================== -->
+
+    <!-- Base: square corners, no caps, no extra space around the button -->
+    <style name="FarNDone.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <!-- AppCompat reads this one first, so both must be set -->
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="shapeAppearance">@style/FarNDone.Shape.Square</item>
+    </style>
+
+    <!-- Blue: the main action of a screen ("Scan QR code", "Connect") -->
+    <style name="FarNDone.Button.Primary">
+        <item name="backgroundTint">@color/accent</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- Black: strong secondary action ("Left click") -->
+    <style name="FarNDone.Button.Dark">
+        <item name="backgroundTint">@color/ink</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- White with a grey border ("Bluetooth", "Back", "Start") -->
+    <style name="FarNDone.Button.Outlined">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/border</item>
+    </style>
+
+    <!-- "Back" at the top left of a screen: small outlined button -->
+    <style name="FarNDone.Button.Back" parent="FarNDone.Button.Outlined">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Same "Back" button, for the dark Scan QR screen -->
+    <style name="FarNDone.Button.Back.OnDark">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="rippleColor">@color/scan_preview</item>
+    </style>
+
+    <!-- White button on the dark Scan QR screen -->
+    <style name="FarNDone.Button.Light">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="rippleColor">@color/border</item>
+    </style>
+
+    <!-- Small outlined button in a row of 3 ("Start", "Black screen", "End"):
+         less inner padding, so "Black screen" stays on one line -->
+    <style name="FarNDone.Button.Outlined.Small">
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Two-choice switch (Wi-Fi / Bluetooth): black when selected, white when not.
+         The colors change with the "checked" state (see res/color/toggle_*.xml). -->
+    <style name="FarNDone.Button.Toggle">
+        <item name="android:checkable">true</item>
+        <item name="android:textSize">14sp</item>
+        <item name="backgroundTint">@color/toggle_background</item>
+        <item name="android:textColor">@color/toggle_text</item>
+        <item name="strokeColor">@color/toggle_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="iconSize">0dp</item>
+    </style>
+
+    <!-- ===================== Setting rows ===================== -->
+
+    <!-- One setting: white card, name on the left, value on the right -->
+    <style name="FarNDone.SettingRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">16dp</item>
+    </style>
+
+    <style name="FarNDone.SettingRow.Name" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="FarNDone.SettingRow.Value" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- ===================== Text fields ===================== -->
+
+    <!-- White box with a grey border (blue when the field is selected) -->
+    <style name="FarNDone.Input" parent="">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/outline</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:importantForAutofill">no</item>
+    </style>
+
+    <!-- ===================== Bottom navigation ===================== -->
+
+    <!-- One tab: takes a quarter of the width, the whole tab is clickable -->
+    <style name="FarNDone.BottomNavTab" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="FarNDone.Shape.Square" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+    </style>
+</resources>

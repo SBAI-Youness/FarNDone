@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 4 blue corner marks around the camera preview.
+     The drawing stretches to the size of the view that uses it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="280dp"
+    android:viewportWidth="280"
+    android:viewportHeight="280">
+    <path
+        android:pathData="M2,50 V2 H50 M230,2 H278 V50 M278,230 V278 H230 M50,278 H2 V230"
+        android:strokeWidth="4"
+        android:strokeColor="@color/scan_accent" />
+</vector>
