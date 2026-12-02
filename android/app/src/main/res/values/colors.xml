@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Main palette -->
     <color name="ink">#0F1114</color>
     <color name="background">#F2F2F0</color>
     <color name="accent">#0B63E5</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Borders: light for cards, darker for buttons and text fields -->
     <color name="border">#D4D4D0</color>
+    <color name="outline">#8A8F96</color>
+
+    <!-- Text -->
+    <color name="text_body">#2A2E33</color>
+    <color name="text_secondary">#3D4249</color>
+    <color name="text_muted">#4A4F57</color>
+
+    <!-- Dark Scan QR screen -->
+    <color name="scan_preview">#1C1F24</color>
+    <color name="scan_accent">#4D9BFF</color>
+<color name="scan_text">#C9CDD2</color>
 </resources>
