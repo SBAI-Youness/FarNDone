@@ -1,69 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Scan QR screen (design: assets/canvas/3 - Phone Scan QR code.png).
+     Dark, so the camera image stands out. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
-    android:padding="20dp">
+    android:background="@color/ink"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="32dp"
+    tools:context=".ScanQrActivity">
 
-    <TextView
-        android:id="@+id/tvScanTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Scan QR code"
-        android:textColor="@color/black_primary"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvScanSubtitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Point your camera at the QR code displayed on the FarNDone desktop app."
-        android:textColor="@color/text_secondary"
-        android:textSize="15sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvScanTitle" />
-
-    <!-- Camera Preview Container (Replace FrameLayout with CameraX PreviewView or ZXing DecoratedBarcodeView) -->
+    <!-- Header: Back on the left, title centered on the screen -->
     <FrameLayout
-        android:id="@+id/cameraPreviewContainer"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginVertical="24dp"
-        android:background="@color/black_primary"
-        app:layout_constraintBottom_toTopOf="@id/btnCancelScan"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvScanSubtitle">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-        <View
-            android:layout_width="220dp"
-            android:layout_height="220dp"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/FarNDone.Button.Back.OnDark"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="@string/back" />
+
+        <TextView
+            style="@style/FarNDone.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:background="@drawable/bg_badge_blue_outlined"
-            android:backgroundTint="@android:color/transparent" />
+            android:text="@string/scan_title"
+            android:textColor="@color/white" />
     </FrameLayout>
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnCancelScan"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:background="@drawable/bg_button_outlined"
-        android:stateListAnimator="@null"
-        android:text="Cancel"
-        android:textAllCaps="false"
-        android:textColor="@color/black_primary"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+    <!-- Free space above and below the camera box keeps it centered on any screen height -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Camera box. The camera image will be added inside it in the camera step. -->
+    <FrameLayout
+        android:id="@+id/cameraBox"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@color/scan_preview">
+
+        <TextView
+            android:id="@+id/tvCameraPlaceholder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/scan_camera_placeholder"
+            android:textColor="@color/scan_text"
+            android:textSize="14sp" />
+
+        <!-- Blue corners, drawn on top of the camera image -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/scan_frame_corners" />
+    </FrameLayout>
+
+    <TextView
+        style="@style/FarNDone.Text.SemiBold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:gravity="center"
+        android:text="@string/scan_instruction_title"
+        android:textColor="@color/white"
+        android:textSize="17sp" />
+
+    <TextView
+        style="@style/FarNDone.Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        android:text="@string/scan_instruction_body"
+        android:textColor="@color/scan_text" />
+
+    <!-- Scan status: changes when a code is found (camera step) -->
+    <TextView
+        android:id="@+id/tvScanStatus"
+        style="@style/FarNDone.Text.SemiBold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="@string/scan_looking"
+        android:textColor="@color/scan_accent"
+        android:textSize="15sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEnterManually"
+        style="@style/FarNDone.Button.Light"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/scan_enter_manually" />
+</LinearLayout>

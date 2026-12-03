@@ -1,106 +1,90 @@
 package com.farndone.android;
 
-import com.farndone.android.databinding.ActivityConnectBinding;
-
 import android.content.Intent;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.style.ForegroundColorSpan;
-import android.widget.Toast;
+import android.view.LayoutInflater;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 
+import com.farndone.android.databinding.ActivityConnectBinding;
+import com.farndone.android.databinding.ItemSavedPcBinding;
+
+/**
+ * First screen: scan a QR code to pair, choose Wi-Fi or Bluetooth,
+ * or tap a saved PC to reconnect.
+ */
 public class ConnectActivity extends AppCompatActivity {
+
     private ActivityConnectBinding binding;
-    private boolean isWifiSelected = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityConnectBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        setupLogo();
-        setupButtons();
-        setupDemoPcClicks();
-        setupBottomNav();
+
+        SystemBars.setup(this, binding.root, binding.bottomNav.getRoot(), false);
+        BottomNav.setup(this, binding.bottomNav, BottomNav.CONNECT);
+
+        colorLogo();
+        binding.btnScanQr.setOnClickListener(v ->
+                startActivity(new Intent(this, ScanQrActivity.class)));
+        setupTransportSwitch();
+        showSavedPcs();
     }
 
-    private void setupLogo() {
-        SpannableString title = new SpannableString("FarNDone");
-        int blue = ContextCompat.getColor(this, R.color.blue_primary);
-        title.setSpan(new ForegroundColorSpan(blue), 3, 4, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        binding.tvAppTitle.setText(title);
+    /** Paints the "N" of FarNDone in blue, like the logo. */
+    private void colorLogo() {
+        SpannableString logo = new SpannableString(getString(R.string.app_name));
+        int blue = ContextCompat.getColor(this, R.color.accent);
+        logo.setSpan(new ForegroundColorSpan(blue), 3, 4, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        binding.tvLogo.setText(logo);
     }
 
-    private void setupButtons() {
-        binding.btnScanQr.setOnClickListener(v -> startActivity(new Intent(this, ScanQrActivity.class)));
-        binding.btnWifi.setOnClickListener(v -> {
-            isWifiSelected = true;
-            updateTransportButtons();
-            Toast.makeText(this, "Switched to Wi-Fi discovery", Toast.LENGTH_SHORT).show();
-        });
-        binding.btnBluetooth.setOnClickListener(v -> {
-            isWifiSelected = false;
-            updateTransportButtons();
-            Toast.makeText(this, "Switched to Bluetooth discovery", Toast.LENGTH_SHORT).show();
-        });
+    /** Only one of Wi-Fi / Bluetooth can be selected at a time. */
+    private void setupTransportSwitch() {
+        binding.btnWifi.setOnClickListener(v -> selectTransport(true));
+        binding.btnBluetooth.setOnClickListener(v -> selectTransport(false));
     }
 
-    private void updateTransportButtons() {
-        int black = ContextCompat.getColor(this, R.color.black_primary);
-        int white = ContextCompat.getColor(this, R.color.white);
-        if (isWifiSelected) {
-            binding.btnWifi.setBackgroundColor(black);
-            binding.btnWifi.setTextColor(white);
-            binding.btnWifi.setTypeface(null, Typeface.BOLD);
-            binding.btnBluetooth.setBackgroundResource(R.drawable.bg_button_outlined);
-            binding.btnBluetooth.setTextColor(black);
-            binding.btnBluetooth.setTypeface(null, Typeface.NORMAL);
-        } else {
-            binding.btnBluetooth.setBackgroundColor(black);
-            binding.btnBluetooth.setTextColor(white);
-            binding.btnBluetooth.setTypeface(null, Typeface.BOLD);
-            binding.btnWifi.setBackgroundResource(R.drawable.bg_button_outlined);
-            binding.btnWifi.setTextColor(black);
-            binding.btnWifi.setTypeface(null, Typeface.NORMAL);
+    private void selectTransport(boolean wifi) {
+        // A checkable button flips itself on click, so we set both states explicitly
+        binding.btnWifi.setChecked(wifi);
+        binding.btnBluetooth.setChecked(!wifi);
+    }
+
+    /** Fills the "Saved PCs" list. */
+    private void showSavedPcs() {
+        // TODO (connection step): load the real saved PCs from SharedPreferences.
+        // Sample data for now, so the screen looks like the design.
+        String[] names = {"Fedora (Youness)", "Windows 11 (Taha)"};
+        boolean[] online = {true, false};
+
+        LayoutInflater inflater = getLayoutInflater();
+        binding.listSavedPcs.removeAllViews();
+
+        for (int i = 0; i < names.length; i++) {
+            ItemSavedPcBinding item = ItemSavedPcBinding.inflate(inflater, binding.listSavedPcs, false);
+            item.tvPcName.setText(names[i]);
+            setStatus(item, online[i]);
+            binding.listSavedPcs.addView(item.getRoot());
         }
+
+        binding.tvNoSavedPcs.setVisibility(names.length == 0 ? View.VISIBLE : View.GONE);
     }
 
-    private void setupDemoPcClicks() {
-        binding.cardPc1.setOnClickListener(v -> connectToDemoPc("Fedora (Youness)", true));
-        binding.cardPc2.setOnClickListener(v -> connectToDemoPc("Windows 11 (Taha)", false));
-    }
-
-    private void connectToDemoPc(String name, boolean online) {
-        if (!online) {
-            Toast.makeText(this, name + " is offline", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        Toast.makeText(this, "Connected to " + name, Toast.LENGTH_SHORT).show();
-        startActivity(new Intent(this, TrackpadActivity.class));
-        overridePendingTransition(0, 0);
-        finish();
-    }
-
-    private void setupBottomNav() {
-        BottomNavigationInsets.apply(binding.includeBottomNav.getRoot());
-        binding.includeBottomNav.bottomNavigation.setSelectedItemId(R.id.nav_connect);
-        binding.includeBottomNav.bottomNavigation.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_connect) return true;
-            Intent intent = null;
-            if (id == R.id.nav_trackpad) intent = new Intent(this, TrackpadActivity.class);
-            else if (id == R.id.nav_slides) intent = new Intent(this, PresentationActivity.class);
-            else if (id == R.id.nav_media) intent = new Intent(this, MediaActivity.class);
-            if (intent != null) {
-                startActivity(intent);
-                overridePendingTransition(0, 0);
-                finish();
-            }
-            return true;
-        });
+    /** Online = blue and semi-bold, Offline = grey and regular (as in the design). */
+    private void setStatus(ItemSavedPcBinding item, boolean online) {
+        item.tvPcStatus.setText(online ? R.string.pc_online : R.string.pc_offline);
+        item.tvPcStatus.setTextColor(ContextCompat.getColor(this,
+                online ? R.color.accent : R.color.text_muted));
+        item.tvPcStatus.setTypeface(ResourcesCompat.getFont(this,
+                online ? R.font.inter_semibold : R.font.inter_regular));
     }
 }

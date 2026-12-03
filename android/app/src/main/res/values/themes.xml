@@ -1,8 +1,13 @@
-<resources>
-    <style name="Theme.FarNDone" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/blue</item>
-        <item name="android:windowBackground">@color/bg</item>
-        <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:navigationBarColor">@color/bg</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The app has one light theme only (no dark mode), incha allah men b3d nzido dark theme hhh -->
+    <style name="Theme.FarNDone" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+
+        <!-- Inter everywhere, including buttons and text fields -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
     </style>
 </resources>

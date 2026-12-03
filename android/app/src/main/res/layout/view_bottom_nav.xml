@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom bar shared by Connect, Trackpad, Slides and Media.
+     Text only (no icons), like the designs. BottomNav.java makes it work. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <!-- Thin line on top of the bar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tabConnect"
+            style="@style/FarNDone.BottomNavTab"
+            android:text="@string/tab_connect" />
+
+        <TextView
+            android:id="@+id/tabTrackpad"
+            style="@style/FarNDone.BottomNavTab"
+            android:text="@string/tab_trackpad" />
+
+        <TextView
+            android:id="@+id/tabSlides"
+            style="@style/FarNDone.BottomNavTab"
+            android:text="@string/tab_slides" />
+
+        <TextView
+            android:id="@+id/tabMedia"
+            style="@style/FarNDone.BottomNavTab"
+            android:text="@string/tab_media" />
+    </LinearLayout>
+</LinearLayout>

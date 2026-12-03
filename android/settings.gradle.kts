@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FarNDOne"
+rootProject.name = "FarNDone"
 include(":app")
- 

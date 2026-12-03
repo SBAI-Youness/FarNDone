@@ -1,18 +1,88 @@
 <resources>
     <string name="app_name">FarNDone</string>
-    <string name="nav_connect">Connect</string>
-    <string name="nav_trackpad">Trackpad</string>
-    <string name="nav_slides">Slides</string>
-    <string name="nav_media">Media</string>
-    <string name="connected">Connected</string>
-    <string name="presenter_controls">Presenter Controls</string>
-    <string name="cd_settings">Settings</string>
-    <string name="cd_feedback">Report a problem</string>
-    <string name="cd_trackpad">Trackpad</string>
-    <string name="cd_prev">Previous slide</string>
-    <string name="cd_next">Next slide</string>
-    <string name="cd_laser">Laser pointer</string>
-    <string name="cd_volume">Volume</string>
-    <string name="cd_black">Black screen</string>
-    <string name="demo_fmt">%1$s (demo)</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_connect">Connect</string>
+    <string name="tab_trackpad">Trackpad</string>
+    <string name="tab_slides">Slides</string>
+    <string name="tab_media">Media</string>
+
+    <!-- Connect screen -->
+    <string name="connect_subtitle">Control your PC from your phone. Pair once, reconnect automatically.</string>
+    <string name="connect_scan_qr">Scan QR code</string>
+    <string name="connect_wifi">Wi-Fi</string>
+    <string name="connect_bluetooth">Bluetooth</string>
+    <string name="connect_saved_pcs">Saved PCs</string>
+    <string name="connect_no_saved_pcs">No saved PCs yet. Tap Scan QR code to pair with your PC.</string>
+    <string name="connect_nearby_hint">Nearby PCs are found automatically on the same Wi-Fi.</string>
+    <string name="pc_online">Online</string>
+    <string name="pc_offline">Offline</string>
+
+    <!-- Shared -->
+    <string name="back">Back</string>
+
+    <!-- Scan QR screen -->
+    <string name="scan_title">Scan QR code</string>
+    <string name="scan_camera_placeholder">Camera preview</string>
+    <string name="scan_instruction_title">Point the camera at the QR code</string>
+    <string name="scan_instruction_body">Open FarNDone on your PC, then scan the code shown in its window. Keep both devices on the same Wi-Fi, or turn Bluetooth on.</string>
+    <string name="scan_looking">Looking for a code…</string>
+    <string name="scan_enter_manually">Enter code manually</string>
+
+    <!-- Enter code manually screen -->
+    <string name="manual_title">Enter code manually</string>
+    <string name="manual_description">Type the details shown in the FarNDone window on your PC, under \"Or pair manually\".</string>
+    <string name="manual_address_label">PC address (IP)</string>
+    <string name="manual_address_hint">192.168.1.42</string>
+    <string name="manual_port_label">Port</string>
+    <string name="manual_default_port">8765</string>
+    <string name="manual_code_label">Pairing code</string>
+    <string name="manual_code_hint">6 digits</string>
+    <string name="manual_help">Your phone and PC must be on the same Wi-Fi. If your PC appears in the list of nearby PCs, you can skip the address and port and only type the code.</string>
+    <string name="manual_connect">Connect</string>
+
+    <!-- Trackpad screen -->
+    <string name="trackpad_hints">Drag to move the cursor\nTap to click\nTwo-finger tap to right-click\nDouble tap and drag to select</string>
+    <string name="trackpad_scroll">Scroll</string>
+    <string name="trackpad_left_click">Left click</string>
+    <string name="trackpad_right_click">Right click</string>
+    <!-- Example: "Fedora · 12 ms" -->
+    <string name="trackpad_badge">%1$s · %2$d ms</string>
+    <string name="trackpad_not_connected">Not connected</string>
+
+    <!-- Presentation screen -->
+    <!-- Example: "Slide 3 · Notes" -->
+    <string name="presentation_slide_header">Slide %1$d · Notes</string>
+    <string name="presentation_notes_placeholder">Speaker notes for the current slide appear here.</string>
+    <string name="presentation_previous">Previous</string>
+    <string name="presentation_next">Next</string>
+    <string name="presentation_start">Start</string>
+    <string name="presentation_black_screen">Black screen</string>
+    <string name="presentation_end">End</string>
+    <string name="presentation_pointer">Hold to use laser pointer (gyro)</string>
+
+    <!-- Media and settings screen -->
+    <string name="media_pc_volume">PC volume</string>
+    <!-- Example: "60%" -->
+    <string name="media_volume_percent">%1$d%%</string>
+    <string name="media_vol_down">Vol -</string>
+    <string name="media_mute">Mute</string>
+    <string name="media_vol_up">Vol +</string>
+    <string name="media_previous">Previous</string>
+    <string name="media_play_pause">Play / Pause</string>
+    <string name="media_next">Next</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_cursor_speed">Cursor speed</string>
+    <string name="settings_natural_scrolling">Natural scrolling</string>
+    <string name="settings_keep_connected">Keep connected when screen is off</string>
+    <string name="speed_slow">Slow</string>
+    <string name="speed_medium">Medium</string>
+    <string name="speed_fast">Fast</string>
+    <string name="setting_on">On</string>
+    <string name="setting_off">Off</string>
+
+    <!-- Screen titles -->
+    <string name="title_trackpad">Trackpad</string>
+    <string name="title_presentation">Presentation</string>
+    <string name="title_media">Media and settings</string>
 </resources>

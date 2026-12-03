@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Enter code manually screen (design: assets/canvas/4 - Phone Enter code manually.png) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:paddingTop="32dp"
+    android:paddingBottom="32dp"
+    tools:context=".ManualCodeActivity">
+
+    <!-- The form scrolls when the keyboard takes half of the screen -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp">
+
+            <!-- Header: Back, then the title right after it -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBack"
+                    style="@style/FarNDone.Button.Back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:text="@string/back" />
+
+                <TextView
+                    style="@style/FarNDone.Text.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/manual_title" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/FarNDone.Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/manual_description" />
+
+            <!-- PC address: digits and dots only -->
+            <TextView
+                style="@style/FarNDone.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/manual_address_label" />
+
+            <EditText
+                android:id="@+id/etAddress"
+                style="@style/FarNDone.Input"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:digits="0123456789."
+                android:hint="@string/manual_address_hint"
+                android:inputType="number"
+                android:imeOptions="actionNext" />
+
+            <!-- Port: prefilled with the default port of the desktop app -->
+            <TextView
+                style="@style/FarNDone.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/manual_port_label" />
+
+            <EditText
+                android:id="@+id/etPort"
+                style="@style/FarNDone.Input"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:inputType="number"
+                android:maxLength="5"
+                android:text="@string/manual_default_port"
+                android:imeOptions="actionNext" />
+
+            <!-- Pairing code: wide letter spacing makes the 6 digits easy to check -->
+            <TextView
+                style="@style/FarNDone.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/manual_code_label" />
+
+            <EditText
+                android:id="@+id/etCode"
+                style="@style/FarNDone.Input"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:hint="@string/manual_code_hint"
+                android:inputType="number"
+                android:letterSpacing="0.3"
+                android:maxLength="6"
+                android:imeOptions="actionDone" />
+
+            <TextView
+                style="@style/FarNDone.Text.Hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/manual_help" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnConnect"
+        style="@style/FarNDone.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/manual_connect" />
+</LinearLayout>

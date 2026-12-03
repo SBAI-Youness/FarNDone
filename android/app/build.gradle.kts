@@ -4,16 +4,18 @@ plugins {
 
 android {
     namespace = "com.farndone.android"
+
     buildFeatures {
         viewBinding = true
     }
+
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
         applicationId = "com.farndone.android"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -43,4 +45,10 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    implementation(libs.okhttp)
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.mlkit.barcode)
 }
