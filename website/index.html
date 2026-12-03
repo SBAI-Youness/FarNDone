@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FarNDone: your phone is the remote</title>
+  <meta name="description" content="FarNDone turns an Android phone into a trackpad, presentation clicker, media remote and air pointer for your Linux or Windows PC. Open source.">
+  <meta property="og:title" content="FarNDone: your phone is the remote">
+  <meta property="og:description" content="Trackpad, presentation clicker, media remote and air pointer for your PC, from the phone in your pocket.">
+  <meta property="og:image" content="img/logo.jpg">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preload" href="fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================ Top bar ============================ -->
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="logo" href="#top" aria-label="FarNDone home">Far<span>N</span>Done</a>
+    <!-- Phones: the links fold into this menu button -->
+    <button class="topbar__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="topLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="topbar__links" id="topLinks" aria-label="Sections">
+      <a href="#problem">Why</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#open-source">Open source</a>
+      <a class="topbar__github" href="https://github.com/SBAI-Youness/FarNDone" target="_blank" rel="noopener">GitHub <span data-stat="stars">★ –</span></a>
+    </nav>
+    <a class="btn btn--outlined btn--small" href="https://github.com/SBAI-Youness/FarNDone" target="_blank" rel="noopener">
+      GitHub <span class="star-count" data-stat="stars">★ –</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================ Hero ============================ -->
+  <section class="hero wrap">
+    <p class="kicker">Open-source PC remote control</p>
+    <h1>Your phone is the remote.<br>Your PC does the rest.</h1>
+    <p class="hero__lead">
+      FarNDone turns the Android phone in your pocket into a <strong>trackpad</strong>,
+      a <strong>presentation clicker</strong>, a <strong>media remote</strong> and an
+      <strong>air pointer</strong> for your computer. Scan a QR code once, and you're in control.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="https://github.com/SBAI-Youness/FarNDone" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn btn--outlined" href="#demo">Try the demo</a>
+    </div>
+    <ul class="hero__facts">
+      <li><b>Android</b> phone</li>
+      <li><b>Linux</b> &amp; <b>Windows</b> PC</li>
+      <li><b>Wi-Fi</b> or <b>Bluetooth</b></li>
+      <li><b>No</b> cloud, no account</li>
+    </ul>
+  </section>
+
+  <!-- ============================ Live demo ============================ -->
+  <section id="demo" class="demo-band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Try it right here</p>
+        <h2>Drag on the phone. Watch the PC.</h2>
+        <p>This is the app. Drag on the trackpad to move the cursor and tap to click <em>Next</em>,
+          or use the tabs at the bottom of the phone: <em>Slides</em> for the clicker and the laser pointer,
+          <em>Media</em> for volume and music, <em>Connect</em> for your saved PCs. In the middle you can see
+          the exact messages the phone sends to the PC.</p>
+      </div>
+
+      <div class="demo">
+        <!-- Fake PC: a window with a slide deck -->
+        <div class="pc" aria-label="Simulated PC screen">
+          <div class="pc__bar">
+            <span class="pc__dots"><i></i><i></i><i></i></span>
+            <span class="pc__title">pitch.odp: Impress</span>
+          </div>
+          <div class="pc__screen" id="pcScreen">
+            <div class="slide" id="slide">
+              <p class="slide__num" id="slideNum">1 / 3</p>
+              <h3 class="slide__title" id="slideTitle">Pair once</h3>
+              <p class="slide__text" id="slideText">Scan the QR code shown on the PC and click Allow.</p>
+            </div>
+            <div class="pc__controls">
+              <button class="pc__btn" data-target="prev" tabindex="-1">‹ Prev</button>
+              <button class="pc__btn pc__btn--next" data-target="next" tabindex="-1">Next ›</button>
+            </div>
+            <div class="pc__menu" id="pcMenu" hidden>
+              <span>Copy</span><span>Paste</span><span>Properties</span>
+            </div>
+            <div class="pc__osd" id="pcOsd" hidden>
+              <span id="pcOsdText">Volume</span>
+              <span class="pc__osd-bar"><i id="pcOsdBar"></i></span>
+            </div>
+            <div class="cursor" id="cursor" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- What travels on the network -->
+        <div class="wire" aria-label="Messages sent by the phone">
+          <p class="wire__label" id="wireLabel">ws://pc:8765/ws</p>
+          <ol class="wire__log" id="wireLog"></ol>
+        </div>
+
+        <!-- Phone: the 4 main screens of the app, switched with the bottom bar -->
+        <div class="phone" id="phone" aria-label="FarNDone Android app">
+          <div class="phone__screen">
+
+            <!-- Trackpad -->
+            <section class="app-view" data-view="trackpad">
+              <div class="app-header">
+                <span class="app-title">Trackpad</span>
+                <span class="app-badge">Fedora · <span id="latency">12</span> ms</span>
+              </div>
+              <div class="app-pad">
+                <div class="touchpad" id="touchpad">
+                  <p class="touchpad__hints">Drag to move the cursor<br>Tap to click<br>Strip on the right: change slides</p>
+                </div>
+                <div class="scrollstrip" id="scrollStrip"><span>Scroll</span></div>
+              </div>
+              <div class="app-buttons">
+                <button class="app-btn app-btn--dark" id="leftClick">Left click</button>
+                <button class="app-btn" id="rightClick">Right click</button>
+              </div>
+            </section>
+
+            <!-- Connect -->
+            <section class="app-view app-view--scroll" data-view="connect" hidden>
+              <p class="app-logo">Far<span>N</span>Done</p>
+              <p class="app-text">Control your PC from your phone. Pair once, reconnect automatically.</p>
+              <button class="app-btn app-btn--primary app-btn--tall" id="appScan">Scan QR code</button>
+              <div class="app-row-buttons">
+                <button class="app-btn app-btn--toggle is-on" data-transport="wifi">Wi-Fi</button>
+                <button class="app-btn app-btn--toggle" data-transport="bluetooth">Bluetooth</button>
+              </div>
+              <p class="app-label">Saved PCs</p>
+              <button class="app-card" data-pc="fedora"><span>Fedora (Youness)</span><b class="is-on">Online</b></button>
+              <button class="app-card" data-pc="windows"><span>Windows 11 (Taha)</span><b>Offline</b></button>
+              <p class="app-hint">Nearby PCs are found automatically on the same Wi-Fi.</p>
+            </section>
+
+            <!-- Slides -->
+            <section class="app-view" data-view="slides" hidden>
+              <div class="app-header">
+                <span class="app-title">Presentation</span>
+                <span class="app-timer" id="appTimer">00:00</span>
+              </div>
+              <div class="app-notes">
+                <b id="appSlideHeader">Slide 1 · Notes</b>
+                <span>Speaker notes for the current slide appear here.</span>
+              </div>
+              <div class="app-big-buttons">
+                <button class="app-btn app-btn--big" id="appPrev">Previous</button>
+                <button class="app-btn app-btn--big app-btn--primary" id="appNext">Next</button>
+              </div>
+              <div class="app-row-buttons app-row-buttons--3">
+                <button class="app-btn" id="appStart">Start</button>
+                <button class="app-btn" id="appBlack">Black screen</button>
+                <button class="app-btn" id="appEnd">End</button>
+              </div>
+              <button class="app-btn app-btn--dark app-btn--tall app-laser" id="appLaser">Hold to use laser pointer (gyro)</button>
+            </section>
+
+            <!-- Media and settings -->
+            <section class="app-view app-view--scroll" data-view="media" hidden>
+              <p class="app-title app-title--top">Media and settings</p>
+              <div class="app-volume">
+                <p><b>PC volume</b><b id="appVolumeText">60%</b></p>
+                <span class="app-volume__bar"><i id="appVolumeBar"></i></span>
+                <div class="app-row-buttons app-row-buttons--3">
+                  <button class="app-btn" data-media="volDown">Vol -</button>
+                  <button class="app-btn" data-media="mute" id="appMute">Mute</button>
+                  <button class="app-btn" data-media="volUp">Vol +</button>
+                </div>
+              </div>
+              <div class="app-row-buttons app-row-buttons--3">
+                <button class="app-btn" data-media="prev">Previous</button>
+                <button class="app-btn app-btn--primary" data-media="playPause">Play / Pause</button>
+                <button class="app-btn" data-media="next">Next</button>
+              </div>
+              <p class="app-label">Settings</p>
+              <button class="app-card" data-setting="speed"><span>Cursor speed</span><b id="setSpeed">Medium</b></button>
+              <button class="app-card" data-setting="natural"><span>Natural scrolling</span><b class="is-on" id="setNatural">On</b></button>
+              <button class="app-card" data-setting="keep"><span>Keep connected when screen is off</span><b class="is-on" id="setKeep">On</b></button>
+            </section>
+
+            <!-- Small message at the bottom of the phone, like an Android "toast" -->
+            <p class="app-toast" id="appToast" hidden></p>
+
+            <nav class="app-nav" aria-label="App screens">
+              <button data-tab="connect">Connect</button>
+              <button data-tab="trackpad" class="is-active">Trackpad</button>
+              <button data-tab="slides">Slides</button>
+              <button data-tab="media">Media</button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Problem / solution ============================ -->
+  <section id="problem" class="wrap section">
+    <div class="section-head">
+      <p class="kicker">The problem</p>
+      <h2>Your PC is always a little too far away.</h2>
+    </div>
+    <div class="grid grid--3">
+      <article class="card">
+        <p class="card__num">01</p>
+        <h3>Stuck behind the laptop</h3>
+        <p>When you present, you walk back to the keyboard every time you need the next slide,
+          and your audience watches the back of your head.</p>
+      </article>
+      <article class="card">
+        <p class="card__num">02</p>
+        <h3>Movie on, remote missing</h3>
+        <p>The PC is plugged into the TV, you're on the couch, and you have to get up just to
+          pause, skip or turn the volume down.</p>
+      </article>
+      <article class="card">
+        <p class="card__num">03</p>
+        <h3>Yet another gadget</h3>
+        <p>Clickers and wireless mice cost money, need batteries and only do one thing.
+          You already carry a better device.</p>
+      </article>
+    </div>
+
+    <div class="solution">
+      <p class="kicker">The solution</p>
+      <p class="solution__text">Use the phone you already have. FarNDone runs a small app on your PC and turns
+        every tap, swipe and tilt of your phone into <strong>real mouse, keyboard and media input</strong>,
+        securely, on your own network.</p>
+    </div>
+  </section>
+
+  <!-- ============================ Features ============================ -->
+  <section id="features" class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Features</p>
+        <h2>Everything you need, in one app.</h2>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <span class="feature__tag">Connect</span>
+          <h3>Pair in seconds</h3>
+          <p>Scan the QR code on the PC, or type its address and a 6-digit code. Click
+            <em>Allow</em> on the PC once; next time the phone reconnects by itself.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__tag">Trackpad</span>
+          <h3>A laptop touchpad</h3>
+          <p>Move, tap to click, double tap, two-finger tap for right click, tap-and-drag,
+            and a scroll strip, with natural scrolling if you like.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__tag">Slides</span>
+          <h3>Presentation clicker</h3>
+          <p>Big Previous / Next buttons you can press without looking, plus Start,
+            Black screen, End, a timer and a notes area.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__tag">Slides</span>
+          <h3>Laser pointer</h3>
+          <p>Hold a button and move the phone: the gyroscope steers the cursor like an air
+            mouse, with calibration and smoothing.</p>
+        </article>
+        <article class="feature">
+          <span class="feature__tag">Media</span>
+          <h3>Media &amp; volume</h3>
+          <p>Play / pause, next and previous track, volume up, down and mute, with the
+            PC's real volume shown live on the phone.</p>
+        </article>
+        <article class="feature feature--accent">
+          <span class="feature__tag">Always on</span>
+          <h3>Stays connected</h3>
+          <p>The connection survives screen changes and keeps running with the phone's
+            screen off, all through your presentation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Screens ============================ -->
+  <section id="screens" class="wrap section">
+    <div class="section-head">
+      <p class="kicker">Screens</p>
+      <h2>Two apps, one design.</h2>
+      <p>A desktop app that shows the QR code and asks before trusting a phone, and an
+        Android app with one screen per job.</p>
+    </div>
+
+    <figure class="desktop-shot">
+      <button class="desktop-shot__frame zoom" data-caption="Desktop app (Linux and Windows)" aria-label="Zoom: desktop app">
+        <span class="pc__bar">
+          <span class="pc__dots"><i></i><i></i><i></i></span>
+          <span class="pc__title">FarNDone: Linux and Windows</span>
+        </span>
+        <img src="img/screens/desktop.webp" alt="FarNDone desktop app: QR code, manual pairing details, trusted devices and an Allow / Deny prompt" width="1280" height="1000" loading="lazy">
+      </button>
+      <figcaption>
+        <b>Desktop app</b>
+        <span>QR code and manual pairing details on the left; trusted devices and the
+          <em>Allow / Deny</em> prompt on the right. It lives in the system tray.</span>
+      </figcaption>
+    </figure>
+
+    <h3 class="subhead">Android app</h3>
+    <div class="shots" tabindex="0" aria-label="Android app screens">
+          <figure class="shot">
+            <button class="shot__frame zoom" data-caption="Connect" aria-label="Zoom: Connect"><img src="img/screens/phone-connect.webp" alt="Connect screen of the FarNDone Android app" width="390" height="844" loading="lazy"></button>
+            <figcaption><b>Connect</b>Pair with a QR code or reconnect to a saved PC.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__frame zoom" data-caption="Scan QR code" aria-label="Zoom: Scan QR code"><img src="img/screens/phone-scan.webp" alt="Scan QR code screen of the FarNDone Android app" width="390" height="844" loading="lazy"></button>
+            <figcaption><b>Scan QR code</b>Point the camera at the code shown on the PC.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__frame zoom" data-caption="Enter code manually" aria-label="Zoom: Enter code manually"><img src="img/screens/phone-code.webp" alt="Enter code manually screen of the FarNDone Android app" width="390" height="844" loading="lazy"></button>
+            <figcaption><b>Enter code manually</b>No camera? Type the address, port and code.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__frame zoom" data-caption="Trackpad" aria-label="Zoom: Trackpad"><img src="img/screens/phone-trackpad.webp" alt="Trackpad screen of the FarNDone Android app" width="390" height="844" loading="lazy"></button>
+            <figcaption><b>Trackpad</b>Move, click, scroll and drag.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__frame zoom" data-caption="Presentation" aria-label="Zoom: Presentation"><img src="img/screens/phone-slides.webp" alt="Presentation screen of the FarNDone Android app" width="390" height="844" loading="lazy"></button>
+            <figcaption><b>Presentation</b>Previous / Next, timer, notes and laser pointer.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="shot__frame zoom" data-caption="Media and settings" aria-label="Zoom: Media and settings"><img src="img/screens/phone-media.webp" alt="Media and settings screen of the FarNDone Android app" width="390" height="844" loading="lazy"></button>
+            <figcaption><b>Media and settings</b>Volume, media keys and preferences.</figcaption>
+          </figure>
+    </div>
+  </section>
+
+  <!-- ============================ Platforms ============================ -->
+  <section id="platforms" class="wrap section">
+    <div class="section-head">
+      <p class="kicker">Where it runs</p>
+      <h2>One phone app, two desktop systems.</h2>
+    </div>
+    <div class="grid grid--3">
+      <article class="platform">
+        <div class="platform__top">
+          <h3>Android</h3>
+          <span class="pill pill--ok">Available</span>
+        </div>
+        <p class="platform__sub">The remote</p>
+        <ul>
+          <li>Android 8.0 and newer</li>
+          <li>Native Java app</li>
+          <li>Camera for the QR code, gyroscope for the pointer</li>
+        </ul>
+      </article>
+      <article class="platform">
+        <div class="platform__top">
+          <h3>Linux</h3>
+          <span class="pill pill--ok">Available</span>
+        </div>
+        <p class="platform__sub">The controlled PC</p>
+        <ul>
+          <li>Fedora GNOME, Hyprland and more</li>
+          <li>Works on Wayland and X11 (<code>/dev/uinput</code>)</li>
+          <li>Volume through PipeWire (<code>wpctl</code>)</li>
+        </ul>
+      </article>
+      <article class="platform">
+        <div class="platform__top">
+          <h3>Windows</h3>
+          <span class="pill">In progress</span>
+        </div>
+        <p class="platform__sub">The controlled PC</p>
+        <ul>
+          <li>Windows 10 and 11</li>
+          <li>Input through <code>SendInput</code></li>
+          <li>Volume through Core Audio</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ Architecture ============================ -->
+  <section id="architecture" class="section section--ink">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker--light">Architecture</p>
+        <h2>Small messages, one secure pipe.</h2>
+        <p>The phone never runs anything on your PC. It only sends tiny, validated JSON
+          events; the PC decides how to turn them into input.</p>
+      </div>
+
+      <div class="arch">
+        <div class="arch__col">
+          <p class="arch__head">Android phone <span>Java</span></p>
+          <div class="arch__box">Screens<small>Connect · Trackpad · Slides · Media</small></div>
+          <div class="arch__arrow">↓</div>
+          <div class="arch__box">ConnectionManager<small>one shared connection for every screen</small></div>
+          <div class="arch__arrow">↓</div>
+          <div class="arch__box">OkHttp WebSocket<small>or Bluetooth RFCOMM</small></div>
+        </div>
+
+        <div class="arch__link" aria-hidden="true">
+          <span class="arch__packet"></span><span class="arch__packet"></span><span class="arch__packet"></span>
+          <p>JSON over<br>WebSocket</p>
+          <code>:8765</code>
+        </div>
+
+        <div class="arch__col">
+          <p class="arch__head">PC <span>.NET 10 · C#</span></p>
+          <div class="arch__box">Kestrel WebSocket server<small>ASP.NET Core, raw WebSocket</small></div>
+          <div class="arch__arrow">↓</div>
+          <div class="arch__box">Pairing &amp; authentication<small>6-digit code, device tokens</small></div>
+          <div class="arch__arrow">↓</div>
+          <div class="arch__box">Command dispatcher<small>validates every field</small></div>
+          <div class="arch__arrow">↓</div>
+          <div class="arch__split">
+            <div class="arch__box arch__box--os">Linux<small>uinput · wpctl</small></div>
+            <div class="arch__box arch__box--os">Windows<small>SendInput · Core Audio</small></div>
+          </div>
+          <div class="arch__box arch__box--ui">Avalonia desktop window<small>QR code · trusted devices · Allow / Deny</small></div>
+        </div>
+      </div>
+
+      <div class="protocol">
+        <div class="protocol__steps">
+          <div class="step"><b>1</b><p><strong>Scan</strong> the QR code on the PC: it contains the address, port and a one-time code.</p></div>
+          <div class="step"><b>2</b><p><strong>Allow</strong> the phone on the PC. It receives a secret token for next time.</p></div>
+          <div class="step"><b>3</b><p><strong>Control</strong>: every gesture becomes a small message like these.</p></div>
+        </div>
+<pre class="protocol__code"><code><span class="c">// phone → PC</span>
+{"v":1,"t":"auth","code":"482913","device":"Pixel 7"}
+{"v":1,"t":"move","dx":12,"dy":-4}
+{"v":1,"t":"slide","cmd":"next"}
+{"v":1,"t":"media","cmd":"volUp"}
+
+<span class="c">// PC → phone</span>
+{"v":1,"t":"paired","token":"…","pc":"Fedora"}
+{"v":1,"t":"state","volume":60,"muted":false}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ Security ============================ -->
+  <section class="wrap section">
+    <div class="section-head">
+      <p class="kicker">Security</p>
+      <h2>Your PC only listens to phones you allowed.</h2>
+    </div>
+    <div class="grid grid--4">
+      <div class="check"><h3>One-time code</h3><p>6 random digits, single use, expires after 2 minutes.</p></div>
+      <div class="check"><h3>You click Allow</h3><p>A new phone is never trusted until you approve it on the PC.</p></div>
+      <div class="check"><h3>Hashed tokens</h3><p>Phones get a 32-byte secret; the PC only stores its hash.</p></div>
+      <div class="check"><h3>Strict messages</h3><p>Size limits, value ranges and an allow-list of keys. No shell commands, ever.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================ Open source ============================ -->
+  <section id="open-source" class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Open source</p>
+        <h2>Built in the open.</h2>
+        <p>FarNDone is free and open source, released under the GPL-3.0 license.
+          Issues, ideas and pull requests are welcome.</p>
+      </div>
+
+      <div class="stats">
+        <a class="stat" href="https://github.com/SBAI-Youness/FarNDone/stargazers" target="_blank" rel="noopener">
+          <span class="stat__value" data-stat="stars-number">–</span>
+          <span class="stat__label">Stars</span>
+        </a>
+        <a class="stat" href="https://github.com/SBAI-Youness/FarNDone/forks" target="_blank" rel="noopener">
+          <span class="stat__value" data-stat="forks">–</span>
+          <span class="stat__label">Forks</span>
+        </a>
+        <a class="stat" href="https://github.com/SBAI-Youness/FarNDone/graphs/contributors" target="_blank" rel="noopener">
+          <span class="stat__value" data-stat="contributors">–</span>
+          <span class="stat__label">Contributors</span>
+        </a>
+        <a class="stat stat--cta" href="https://github.com/SBAI-Youness/FarNDone" target="_blank" rel="noopener">
+          <span class="stat__value">→</span>
+          <span class="stat__label">Star it on GitHub</span>
+        </a>
+      </div>
+
+      <h3 class="subhead">Contributors</h3>
+      <ul class="people" id="contributors">
+        <!-- Filled from the GitHub API by script.js; these are shown if it is unreachable -->
+        <li class="person">
+          <a href="https://github.com/SBAI-Youness" target="_blank" rel="noopener">
+            <img src="https://github.com/SBAI-Youness.png?size=96" alt="" width="48" height="48" loading="lazy">
+            <span><b>SBAI-Youness</b><small>github.com/SBAI-Youness</small></span>
+          </a>
+        </li>
+        <li class="person">
+          <a href="https://github.com/taha-bannani" target="_blank" rel="noopener">
+            <img src="https://github.com/taha-bannani.png?size=96" alt="" width="48" height="48" loading="lazy">
+            <span><b>taha-bannani</b><small>github.com/taha-bannani</small></span>
+          </a>
+        </li>
+      </ul>
+
+      <h3 class="subhead">Built with</h3>
+      <ul class="stack">
+        <li>Java</li><li>Android</li><li>OkHttp</li><li>CameraX</li><li>ML Kit</li>
+        <li>C#</li><li>.NET 10</li><li>ASP.NET Core Kestrel</li><li>Avalonia UI</li><li>xUnit</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ Zoom window ============================ -->
+<dialog class="lightbox" id="lightbox" aria-label="Screen preview">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous screen">‹</button>
+  <figure class="lightbox__figure">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next screen">›</button>
+</dialog>
+
+<!-- ============================ Footer ============================ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="logo" href="#top">Far<span>N</span>Done</a>
+    <p>GPL-3.0 · <a href="https://github.com/SBAI-Youness/FarNDone" target="_blank" rel="noopener">github.com/SBAI-Youness/FarNDone</a></p>
+    <p class="footer__note">Inter font © The Inter Project Authors, <a href="fonts/LICENSE-Inter.txt">SIL OFL 1.1</a></p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
