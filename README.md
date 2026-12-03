@@ -64,7 +64,6 @@ FarNDone/
 ├── desktop/            # .NET 10 Solution (C#, Avalonia UI, Kestrel Server)
 ├── docs/               # Architecture, Protocol, and Decision records
 │   ├── ARCHITECTURE.md # System architecture, ASCII diagrams, data flows
-│   ├── DECISIONS.md    # Architecture Decision Records (ADRs)
 │   ├── PROTOCOL.md     # Full JSON-over-WebSocket protocol specification
 │   └── SETUP.md        # Installation, first connection, and troubleshooting
 ├── .gitignore          # Comprehensive ignore rules for .NET, Android, & IDEs
