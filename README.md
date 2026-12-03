@@ -59,6 +59,7 @@ To install and run FarNDone, follow the **[Setup Guide](docs/SETUP.md)**.
 
 ```
 FarNDone/
+├── .github/workflows/  # GitHub Actions: deploys the website to GitHub Pages
 ├── android/            # Android Mobile Application (Java, Gradle, ViewBinding)
 ├── assets/             # Branding assets, logos, and UI graphics
 ├── desktop/            # .NET 10 Solution (C#, Avalonia UI, Kestrel Server)
@@ -66,6 +67,7 @@ FarNDone/
 │   ├── ARCHITECTURE.md # System architecture, ASCII diagrams, data flows
 │   ├── PROTOCOL.md     # Full JSON-over-WebSocket protocol specification
 │   └── SETUP.md        # Installation, first connection, and troubleshooting
+├── website/            # Project website (static HTML, CSS, JS), hosted on GitHub Pages
 ├── .gitignore          # Comprehensive ignore rules for .NET, Android, & IDEs
 ├── CONTRIBUTING.md     # Branching, conventional commits, peer review rules
 └── README.md           # Project overview and navigation
@@ -94,6 +96,7 @@ FarNDone/
 
 ## Documentation Links
 
+- [Project Website](https://sbai-youness.github.io/FarNDone/): What FarNDone does, an interactive demo, the screens, and the architecture.
 - [Setup Guide (SETUP.md)](docs/SETUP.md): Install, run, and connect the phone to the PC, step by step.
 - [Protocol Specification (PROTOCOL.md)](docs/PROTOCOL.md): Exact message formats, ranges, handshake sequences, and error codes.
 - [System Architecture (ARCHITECTURE.md)](docs/ARCHITECTURE.md): Component diagrams, OS abstraction layers, and threading model.
