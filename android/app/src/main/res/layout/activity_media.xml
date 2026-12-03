@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Media and settings screen (design: assets/canvas/7 - Phone Media and settings.png) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".MediaActivity">
+
+    <!-- Scrolls on small phones; the bottom bar stays fixed -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                style="@style/FarNDone.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/title_media" />
+
+            <!-- ============ PC volume card ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- "PC volume" on the left, "60%" on the right -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/FarNDone.Text.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/media_pc_volume"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvVolumePercent"
+                        style="@style/FarNDone.Text.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="15sp"
+                        tools:text="60%" />
+                </LinearLayout>
+
+                <!-- Shows the PC's real volume (sent by the PC in "state" messages) -->
+                <ProgressBar
+                    android:id="@+id/progressVolume"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="12dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/volume_bar"
+                    tools:progress="60" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVolDown"
+                        style="@style/FarNDone.Button.Outlined.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:text="@string/media_vol_down"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMute"
+                        style="@style/FarNDone.Button.Outlined.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:text="@string/media_mute"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVolUp"
+                        style="@style/FarNDone.Button.Outlined.Small"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1"
+                        android:text="@string/media_vol_up"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============ Media keys ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMediaPrevious"
+                    style="@style/FarNDone.Button.Outlined.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/media_previous"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPlayPause"
+                    style="@style/FarNDone.Button.Primary"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:paddingHorizontal="4dp"
+                    android:text="@string/media_play_pause"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMediaNext"
+                    style="@style/FarNDone.Button.Outlined.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="@string/media_next"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- ============ Settings ============ -->
+            <TextView
+                style="@style/FarNDone.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/settings_title"
+                android:textSize="15sp" />
+
+            <!-- Tap a row to change its value -->
+            <LinearLayout
+                android:id="@+id/rowCursorSpeed"
+                style="@style/FarNDone.SettingRow"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    style="@style/FarNDone.SettingRow.Name"
+                    android:text="@string/settings_cursor_speed" />
+
+                <TextView
+                    android:id="@+id/tvCursorSpeed"
+                    style="@style/FarNDone.SettingRow.Value"
+                    tools:text="@string/speed_medium" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowNaturalScrolling"
+                style="@style/FarNDone.SettingRow">
+
+                <TextView
+                    style="@style/FarNDone.SettingRow.Name"
+                    android:text="@string/settings_natural_scrolling" />
+
+                <TextView
+                    android:id="@+id/tvNaturalScrolling"
+                    style="@style/FarNDone.SettingRow.Value"
+                    tools:text="@string/setting_on" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowKeepConnected"
+                style="@style/FarNDone.SettingRow">
+
+                <TextView
+                    style="@style/FarNDone.SettingRow.Name"
+                    android:text="@string/settings_keep_connected" />
+
+                <TextView
+                    android:id="@+id/tvKeepConnected"
+                    style="@style/FarNDone.SettingRow.Value"
+                    tools:text="@string/setting_on" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/view_bottom_nav" />
+</LinearLayout>

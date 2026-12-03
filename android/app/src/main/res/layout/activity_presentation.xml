@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Presentation screen (design: assets/canvas/6 - Phone Presentation.png) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    tools:context=".PresentationActivity">
+
+    <!-- Everything except the bottom bar shares the same side margins -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="16dp">
+
+        <!-- Header: title on the left, timer on the right -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/FarNDone.Text.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/title_presentation" />
+
+            <TextView
+                android:id="@+id/tvTimer"
+                style="@style/FarNDone.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="22sp"
+                tools:text="12:40" />
+        </LinearLayout>
+
+        <!-- Speaker notes card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="154dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvSlideHeader"
+                style="@style/FarNDone.Text.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Slide 3 · Notes" />
+
+            <!-- Long notes scroll inside the card instead of pushing the buttons down -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/tvNotes"
+                    style="@style/FarNDone.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/presentation_notes_placeholder"
+                    android:textColor="@color/text_secondary" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- Previous / Next: big targets, so they can be pressed without looking.
+             Next is used most, so it is about twice as wide. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPrevious"
+                style="@style/FarNDone.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:paddingHorizontal="4dp"
+                app:fontFamily="@font/inter_bold"
+                android:text="@string/presentation_previous"
+                android:textSize="18sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNext"
+                style="@style/FarNDone.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.9"
+                app:fontFamily="@font/inter_bold"
+                android:text="@string/presentation_next"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <!-- Start / Black screen / End: three equal buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStart"
+                style="@style/FarNDone.Button.Outlined.Small"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:text="@string/presentation_start" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBlackScreen"
+                style="@style/FarNDone.Button.Outlined.Small"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:text="@string/presentation_black_screen" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEnd"
+                style="@style/FarNDone.Button.Outlined.Small"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/presentation_end" />
+        </LinearLayout>
+
+        <!-- Laser pointer: active only while the finger stays on it (gyroscope step) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPointer"
+            style="@style/FarNDone.Button.Dark"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/presentation_pointer"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/view_bottom_nav" />
+</LinearLayout>
