@@ -39,8 +39,8 @@
                 style="@style/FarNDone.Text.Title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="22sp"
-                tools:text="12:40" />
+                android:text="@string/presentation_timer_zero"
+                android:textSize="22sp" />
         </LinearLayout>
 
         <!-- Speaker notes card -->
