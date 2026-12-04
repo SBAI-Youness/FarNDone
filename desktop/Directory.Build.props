@@ -1,0 +1,20 @@
+<!--
+  Settings shared by every project in this folder.
+  .NET reads this file automatically before each .csproj, so we write these once
+  instead of repeating them in the 6 projects.
+-->
+<Project>
+  <PropertyGroup>
+    <!-- .NET 10, the current long-term support version -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- Common "using System; using System.Linq; ..." are added for us -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- The compiler warns when something could be null: catches crashes before they happen -->
+    <Nullable>enable</Nullable>
+
+    <!-- A warning stops the build, so problems are fixed now, not forgotten -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
