@@ -53,6 +53,9 @@
     <!-- Presentation screen -->
     <!-- Example: "Slide 3 · Notes" -->
     <string name="presentation_slide_header">Slide %1$d · Notes</string>
+    <!-- Presentation timer: minutes and seconds, always 2 digits -->
+    <string name="presentation_timer">%1$02d:%2$02d</string>
+    <string name="presentation_timer_zero">00:00</string>
     <string name="presentation_notes_placeholder">Speaker notes for the current slide appear here.</string>
     <string name="presentation_previous">Previous</string>
     <string name="presentation_next">Next</string>
