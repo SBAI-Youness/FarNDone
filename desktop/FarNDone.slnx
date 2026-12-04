@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="FarNDone.Core/FarNDone.Core.csproj" />
+  <Project Path="FarNDone.Desktop/FarNDone.Desktop.csproj" />
+  <Project Path="FarNDone.Platform.Linux/FarNDone.Platform.Linux.csproj" />
+  <Project Path="FarNDone.Platform.Windows/FarNDone.Platform.Windows.csproj" />
+  <Project Path="FarNDone.Server/FarNDone.Server.csproj" />
+  <Project Path="FarNDone.Tests/FarNDone.Tests.csproj" />
+</Solution>
