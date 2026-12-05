@@ -357,7 +357,7 @@ Android Phone                                      Desktop PC
 3. **Socket Handshake**: Android client establishes WebSocket connection to `ws://<ip>:<port>/ws`.
 4. **Auth Initiation**: Client immediately sends `{"v":1,"t":"auth","code":"...","device":"..."}`.
 5. **Code Validation**:
-   - If incorrect: PC increments failed attempt counter. If attempts > 5, PC responds with `{"v":1,"t":"authFail","reason":"tooManyAttempts"}` and locks pairing for 60 seconds. Otherwise responds with `{"v":1,"t":"authFail","reason":"badCode"}`.
+   - If incorrect: PC increments the wrong-attempt counter and responds with `{"v":1,"t":"authFail","reason":"badCode"}`. The 5th wrong attempt in a row gets `{"v":1,"t":"authFail","reason":"tooManyAttempts"}` instead: pairing is locked for 60 seconds and a new code is generated.
    - If expired (> 2 minutes): PC responds with `{"v":1,"t":"authFail","reason":"expired"}`.
    - If correct: PC marks socket state as `PendingApproval` and sends `{"v":1,"t":"pairRequest"}` to phone.
 6. **User Consent on PC**: PC UI shows prompt: `"Allow <device> to control this PC? [Allow] [Deny]"`.
@@ -416,8 +416,8 @@ Because the desktop server has the capability to inject operating system input a
 1. **Unauthenticated Socket Policy**:
    - Any message received on an unauthenticated socket other than `"auth"` or `"ping"` causes the server to **immediately terminate the connection**.
 2. **Rate Limiting & Lockout**:
-   - Maximum 5 failed pairing attempts allowed within 5 minutes.
-   - Once exceeded, the server enters a 60-second cooldown period, rejecting all code-based pairing attempts with `"reason":"tooManyAttempts"`.
+   - After 5 wrong pairing codes in a row, the server enters a 60-second cooldown period, rejecting all code-based pairing attempts (even the right code) with `"reason":"tooManyAttempts"`.
+   - A new code is generated when the lock starts, so the guesses already made are worthless. The counter restarts from zero after a success or after the lock.
 3. **Single-Use & Expiring Codes**:
    - Pairing codes expire after exactly 120 seconds (2 minutes).
    - Once successfully used to pair a device, the pairing code is immediately invalidated and regenerated.
