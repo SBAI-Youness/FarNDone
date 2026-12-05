@@ -6,8 +6,8 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="FarNDone.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="FarNDone.Desktop">
+        Icon="/Assets/farndone.ico"
+        Title="FarNDone">
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
