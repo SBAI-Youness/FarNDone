@@ -21,8 +21,8 @@ public class PresentationActivity extends AppCompatActivity {
     // ----- Timer -----
     // Runs on the main thread, because only the main thread may change the screen
     private final Handler timerHandler = new Handler(Looper.getMainLooper());
-    private long startTimeMs = 0;
-    private boolean timerRunning = false;
+    private static long startTimeMs = 0;
+    private static boolean timerRunning = false;
 
     // Updates the timer text, then asks to run again in one second
     private final Runnable timerTick = new Runnable() {
@@ -76,9 +76,13 @@ public class PresentationActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        // Back on screen: show the right time right away and continue ticking
         if (timerRunning) {
+            // Back on screen: show the right time right away and continue ticking
+            timerHandler.removeCallbacks(timerTick);
             timerHandler.post(timerTick);
+        } else {
+            // Not started (or ended): show 00:00
+            binding.tvTimer.setText(R.string.presentation_timer_zero);
         }
     }
 
