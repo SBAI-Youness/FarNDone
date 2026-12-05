@@ -429,6 +429,6 @@ Because the desktop server has the capability to inject operating system input a
    - Input injection is handled exclusively through native kernel/OS APIs (`/dev/uinput` on Linux, `SendInput` on Windows).
 6. **Payload Size & Range Limits**:
    - Maximum incoming WebSocket frame size: 4,096 bytes (4 KB). Excessively large frames are dropped and the socket is closed.
-   - Numeric inputs (`dx`, `dy`) are clamped to $[-1000, 1000]$.
-   - String inputs (`s`) are clamped to a maximum length of 256 characters.
+   - Every field is checked against the ranges in section 4. A message with a missing field, a wrong type or an out-of-range value (for example `"dx": 1001`, or a text `s` longer than 256 characters) is **refused as a whole**, never cut down or guessed.
    - Key codes (`code`) are validated against a strict compile-time whitelist.
+   - Unknown extra fields are ignored, so a newer phone can add fields without breaking an older PC.
