@@ -26,7 +26,7 @@ public class PhoneSessionTests : IDisposable
     {
         _pairing = new PairingManager(_time);
         _devices = new DeviceRegistry(Path.Combine(_folder, "trusted_devices.json"), _time);
-        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, "Fedora");
+        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, new ConnectedPhones(), "Fedora");
     }
 
     public void Dispose()
@@ -273,6 +273,40 @@ public class PhoneSessionTests : IDisposable
         session.HandleMessage(SendToken(token));
 
         Assert.Equal([ServerMessages.AuthFail(AuthFailReason.BadToken)], phone.Sent);
+    }
+
+    [Fact]
+    public void Device_IsKnownAfterAllow()
+    {
+        var (session, _) = WaitForApproval();
+        Assert.Null(session.Device);
+
+        session.Allow();
+
+        Assert.Equal(Assert.Single(_devices.Devices), session.Device);
+    }
+
+    [Fact]
+    public void Device_IsKnownAfterToken()
+    {
+        string token = PairAPhone();
+        var (session, _) = Connect();
+
+        session.HandleMessage(SendToken(token));
+
+        Assert.Equal(_devices.FindByToken(token), session.Device);
+    }
+
+    [Fact]
+    public void Disconnect_HangsUp()
+    {
+        var (session, phone) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+
+        session.Disconnect();
+
+        Assert.True(phone.Closed);
+        Assert.Equal(SessionState.Closed, session.State);
     }
 
     // ----- Once authenticated -----

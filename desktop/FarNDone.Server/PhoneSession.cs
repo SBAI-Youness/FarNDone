@@ -27,6 +27,7 @@ public sealed record ServerContext(
     DeviceRegistry Devices,
     CommandDispatcher Commands,
     IPairingApprover Approver,
+    ConnectedPhones Phones,
     string PcName);
 
 /// <summary>
@@ -59,6 +60,9 @@ public sealed class PhoneSession
 
     /// <summary>The phone's name ("Pixel 7"), known once it sent a right code or a good token.</summary>
     public string? DeviceName { get; private set; }
+
+    /// <summary>The trusted device this phone is, once authenticated. Null before.</summary>
+    public TrustedDevice? Device { get; private set; }
 
     /// <summary>Called for every text message received from the phone.</summary>
     public void HandleMessage(string json)
@@ -100,6 +104,7 @@ public sealed class PhoneSession
             }
 
             string token = _context.Devices.AddDevice(DeviceName!);
+            Device = _context.Devices.FindByToken(token);
             State = SessionState.Authenticated;
             _connection.Send(ServerMessages.Paired(token, _context.PcName));
             _connection.Send(_context.Commands.CurrentState());
@@ -114,6 +119,18 @@ public sealed class PhoneSession
             if (State == SessionState.WaitingForApproval)
             {
                 Refuse(AuthFailReason.Denied);
+            }
+        }
+    }
+
+    /// <summary>Hangs up on this phone, for example when the owner removes it from the trusted devices.</summary>
+    public void Disconnect()
+    {
+        lock (_lock)
+        {
+            if (State != SessionState.Closed)
+            {
+                Close();
             }
         }
     }
@@ -192,6 +209,7 @@ public sealed class PhoneSession
 
         // We show the name saved at pairing, the one the owner approved
         DeviceName = device.Name;
+        Device = device;
         State = SessionState.Authenticated;
         _connection.Send(ServerMessages.AuthOk(_context.PcName));
         _connection.Send(_context.Commands.CurrentState());

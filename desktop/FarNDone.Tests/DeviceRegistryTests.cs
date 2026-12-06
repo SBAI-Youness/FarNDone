@@ -134,6 +134,22 @@ public class DeviceRegistryTests : IDisposable
     }
 
     [Fact]
+    public void IncompleteEntries_AreSkipped()
+    {
+        // An old file format, a null, and one good entry
+        File.WriteAllText(_filePath, """
+            [
+              { "deviceName": "Old format", "token": "abc" },
+              null,
+              { "name": "", "tokenHash": "abc", "pairedAt": "2026-01-01T12:00:00+00:00" },
+              { "name": "Pixel 7", "tokenHash": "abc", "pairedAt": "2026-01-01T12:00:00+00:00" }
+            ]
+            """);
+
+        Assert.Equal("Pixel 7", Assert.Single(NewRegistry().Devices).Name);
+    }
+
+    [Fact]
     public void MissingFolder_IsCreated()
     {
         string deepPath = Path.Combine(_folder, "a", "b", "trusted_devices.json");

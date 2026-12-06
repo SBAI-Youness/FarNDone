@@ -97,7 +97,11 @@ public sealed class DeviceRegistry
 
         try
         {
-            return JsonSerializer.Deserialize<List<TrustedDevice>>(File.ReadAllText(filePath), JsonOptions) ?? [];
+            List<TrustedDevice> devices = JsonSerializer.Deserialize<List<TrustedDevice>>(File.ReadAllText(filePath), JsonOptions) ?? [];
+            // An entry without a name or a hash (old format, file edited by hand) is useless: skip it
+            return devices
+                .Where(device => device is not null && !string.IsNullOrEmpty(device.Name) && !string.IsNullOrEmpty(device.TokenHash))
+                .ToList();
         }
         catch (JsonException)
         {

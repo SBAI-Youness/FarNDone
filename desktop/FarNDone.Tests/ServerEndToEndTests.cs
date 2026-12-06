@@ -25,6 +25,7 @@ public class ServerEndToEndTests : IAsyncLifetime
     private readonly FakeInputInjector _input = new();
     private readonly FakeAudioController _audio = new();
     private readonly FakePairingApprover _approver = new();
+    private readonly ConnectedPhones _phones = new();
     private readonly PairingManager _pairing;
     private readonly DeviceRegistry _devices;
     private readonly FarNDoneServer _server;
@@ -33,7 +34,7 @@ public class ServerEndToEndTests : IAsyncLifetime
     {
         _pairing = new PairingManager(_time);
         _devices = new DeviceRegistry(Path.Combine(_folder, "trusted_devices.json"), _time);
-        var context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, "Fedora");
+        var context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, _phones, "Fedora");
         // Port 0: the system picks a free port, so tests never fight over 8765
         _server = new FarNDoneServer(context, IPAddress.Loopback, 0);
     }
@@ -190,6 +191,48 @@ public class ServerEndToEndTests : IAsyncLifetime
         session.Allow();
 
         Assert.Empty(_devices.Devices);
+    }
+
+    [Fact]
+    public async Task RemovingADevice_DisconnectsIt_AndItsTokenStopsWorking()
+    {
+        using var phone = await ConnectTrustedPhoneAsync();
+        TrustedDevice device = Assert.Single(_devices.Devices);
+
+        // What the Remove button in the PC window does
+        _devices.Remove(device);
+        _phones.Disconnect(device);
+
+        await AssertClosedByServerAsync(phone);
+        Assert.Empty(_devices.Devices);
+    }
+
+    // ----- The list of connected phones -----
+
+    [Fact]
+    public async Task ConnectedPhones_FollowsThePhone()
+    {
+        Assert.Empty(_phones.All);
+
+        using var phone = await ConnectTrustedPhoneAsync();
+        TrustedDevice device = Assert.Single(_devices.Devices);
+        Assert.True(_phones.IsConnected(device));
+
+        await phone.CloseAsync(WebSocketCloseStatus.NormalClosure, "bye", CancellationToken.None);
+        await WaitUntilAsync(() => _phones.All.Count == 0);
+        Assert.False(_phones.IsConnected(device));
+    }
+
+    [Fact]
+    public async Task PhoneWaitingForAllow_IsNotConnectedYet()
+    {
+        using var phone = await ConnectAsync();
+        await SendAsync(phone, Auth("code", _pairing.CurrentCode));
+        await ReceiveAsync(phone); // pairRequest
+
+        PhoneSession session = Assert.Single(_phones.All);
+        Assert.Equal(SessionState.WaitingForApproval, session.State);
+        Assert.Null(session.Device);
     }
 
     // ----- Robustness -----

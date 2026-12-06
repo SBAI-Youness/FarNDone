@@ -2,6 +2,8 @@ using System.Net;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace FarNDone.Server;
@@ -29,6 +31,10 @@ public sealed class FarNDoneServer : IAsyncDisposable
         builder.WebHost.ConfigureKestrel(kestrel => kestrel.Listen(address, port));
         // Our own messages ("Phone connected") are kept; ASP.NET's internal details are hidden
         builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
+        // By default ASP.NET catches the system's "stop" signals (Ctrl+C, SIGTERM) for itself,
+        // which made the app impossible to stop from outside. The app that hosts the server
+        // decides when it ends, so the server leaves these signals alone.
+        builder.Services.AddSingleton<IHostLifetime, NoSignalsLifetime>();
 
         _app = builder.Build();
         _app.UseWebSockets(new WebSocketOptions
@@ -75,8 +81,23 @@ public sealed class FarNDoneServer : IAsyncDisposable
 
         var connection = new WebSocketConnection(socket, _app.Lifetime.ApplicationStopping);
         var session = new PhoneSession(connection, _context);
-        await connection.RunAsync(session, _app.Logger);
+        _context.Phones.Add(session);
+        try
+        {
+            await connection.RunAsync(session, _app.Logger);
+        }
+        finally
+        {
+            _context.Phones.Remove(session);
+        }
 
         _app.Logger.LogInformation("Phone {Device} disconnected ({Address})", session.DeviceName ?? "(not paired)", address);
+    }
+
+    /// <summary>A "lifetime" that does nothing: no signal handling, no console messages.</summary>
+    private sealed class NoSignalsLifetime : IHostLifetime
+    {
+        public Task WaitForStartAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+        public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
     }
 }

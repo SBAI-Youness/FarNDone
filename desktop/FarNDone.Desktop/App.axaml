@@ -1,10 +1,81 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="FarNDone.Desktop.App"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+             RequestedThemeVariant="Light">
+    <!-- Light: the design is light; we do not follow the system's dark mode -->
+
+    <!-- The same colors as the Android app and the website -->
+    <Application.Resources>
+        <SolidColorBrush x:Key="Ink" Color="#0F1114" />
+        <SolidColorBrush x:Key="PageBackground" Color="#F2F2F0" />
+        <SolidColorBrush x:Key="Accent" Color="#0B63E5" />
+        <SolidColorBrush x:Key="AccentDark" Color="#0950BA" />
+        <SolidColorBrush x:Key="Card" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="Line" Color="#D4D4D0" />
+        <SolidColorBrush x:Key="Outline" Color="#8A8F96" />
+        <SolidColorBrush x:Key="TextBody" Color="#2A2E33" />
+        <SolidColorBrush x:Key="TextMuted" Color="#4A4F57" />
+    </Application.Resources>
 
     <Application.Styles>
         <FluentTheme />
+
+        <!-- A white box with a thin grey border, used for every card of the window -->
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{StaticResource Card}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        </Style>
+
+        <Style Selector="TextBlock.status">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+        </Style>
+        <Style Selector="TextBlock.status.connected">
+            <Setter Property="Foreground" Value="{StaticResource Accent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <!-- Blue button (Allow). The ":pointerover" lines change the color under the mouse:
+             Fluent draws the button inside a part called PART_ContentPresenter, so we color that part. -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="18,7" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource AccentDark}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource AccentDark}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- White button with a grey border (Deny, Remove) -->
+        <Style Selector="Button.outline">
+            <Setter Property="Background" Value="{StaticResource Card}" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Outline}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="18,7" />
+        </Style>
+        <Style Selector="Button.outline:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PageBackground}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        </Style>
+        <Style Selector="Button.outline:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource Line}" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        </Style>
     </Application.Styles>
 </Application>
