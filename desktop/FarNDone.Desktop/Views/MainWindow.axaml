@@ -1,22 +1,119 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:FarNDone.Desktop.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="FarNDone.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/farndone.ico"
-        Title="FarNDone">
+        Title="FarNDone"
+        Width="800" Height="620" MinWidth="720" MinHeight="560"
+        Background="{StaticResource PageBackground}"
+        Foreground="{StaticResource TextBody}"
+        FontSize="15">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+    <!-- DockPanel: the header sticks to the top, the footer to the bottom, the rest fills the middle -->
+    <DockPanel>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+        <!-- ===== Header: logo + server status ===== -->
+        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,14">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding ServerStatus}" VerticalAlignment="Center" />
+                <TextBlock FontSize="22" FontWeight="Bold" Foreground="{StaticResource Ink}">
+                    <Run Text="Far" /><Run Text="N" Foreground="{StaticResource Accent}" /><Run Text="Done" />
+                </TextBlock>
+            </DockPanel>
+        </Border>
 
+        <!-- ===== Warning bar: only when something prevents the phone from controlling the PC ===== -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource WarningBackground}"
+                BorderBrush="{StaticResource WarningLine}" BorderThickness="0,0,0,1" Padding="24,10"
+                IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding Warning}" TextWrapping="Wrap" Foreground="{StaticResource Ink}" />
+        </Border>
+
+        <!-- ===== Footer ===== -->
+        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,10">
+            <TextBlock Text="Keep this window open while you use your phone · Wi-Fi" FontSize="13" />
+        </Border>
+
+        <!-- ===== Middle: two columns ===== -->
+        <Grid ColumnDefinitions="250,*" Margin="24">
+
+            <!-- Left: QR code and manual pairing -->
+            <StackPanel Grid.Column="0" Spacing="16">
+                <Border Classes="card" Width="250" Height="250" Padding="14">
+                    <Grid>
+                        <!-- BitmapInterpolationMode None: the squares stay sharp when the image is resized -->
+                        <Image Source="{Binding QrCode}" RenderOptions.BitmapInterpolationMode="None" />
+                        <TextBlock Text="No network: connect this PC to Wi-Fi"
+                                   IsVisible="{Binding QrCode, Converter={x:Static ObjectConverters.IsNull}}"
+                                   TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <Border Classes="card" Padding="16,14">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Or pair manually" FontWeight="SemiBold" Foreground="{StaticResource Ink}" />
+                        <TextBlock Text="{Binding Address, StringFormat='Address: {0}'}" />
+                        <TextBlock Text="{Binding Port, StringFormat='Port: {0}'}" />
+                        <TextBlock Text="{Binding Code, StringFormat='Code: {0}'}" />
+                        <TextBlock Text="{Binding ExpiresIn, StringFormat='Code expires in {0}'}"
+                                   FontSize="13" Foreground="{StaticResource TextMuted}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Right: instructions, trusted devices, pairing request -->
+            <ScrollViewer Grid.Column="1" Margin="32,0,0,0">
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="title" Text="Pair a phone" />
+                    <TextBlock TextWrapping="Wrap" Text="1. Open FarNDone on your Android phone" />
+                    <TextBlock TextWrapping="Wrap" Text="2. Tap Scan QR code and scan the code on the left, or tap Enter code manually and type the address, port and code" />
+                    <TextBlock TextWrapping="Wrap" Text="3. Accept the request below" />
+
+                    <TextBlock Classes="title" Text="Trusted devices" Margin="0,14,0,0" />
+
+                    <!-- "!Devices.Count": visible when the list is empty (0 = false, "!" turns it to true) -->
+                    <TextBlock Text="No phone paired yet" IsVisible="{Binding !Devices.Count}"
+                               Foreground="{StaticResource TextMuted}" />
+
+                    <!-- ItemsControl: repeats the template below once per trusted device -->
+                    <ItemsControl ItemsSource="{Binding Devices}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DeviceRow">
+                                <Border Classes="card" Padding="16,8">
+                                    <DockPanel>
+                                        <!-- The button lives in a row, but its command is on the window's ViewModel:
+                                             "$parent[Window]" climbs up to the window to find it -->
+                                        <Button DockPanel.Dock="Right" Classes="outline" Content="Remove" Margin="14,0,0,0"
+                                                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).RemoveDeviceCommand}"
+                                                CommandParameter="{Binding}" />
+                                        <TextBlock DockPanel.Dock="Right" Classes="status" Classes.connected="{Binding IsConnected}"
+                                                   Text="{Binding Status}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- The pairing request: only visible while a phone waits for an answer -->
+                    <Border Classes="card" Padding="16,10"
+                            IsVisible="{Binding Request, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10" Margin="14,0,0,0">
+                                <Button Classes="primary" Content="Allow" Command="{Binding AllowCommand}" />
+                                <Button Classes="outline" Content="Deny" Command="{Binding DenyCommand}" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding RequestQuestion}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
 </Window>

@@ -80,7 +80,7 @@ FarNDone.Desktop (Avalonia UI & Entry Point)
   │     └── Zero dependencies on other projects
   │
   └── FarNDone.Tests (xUnit Tests)
-        └── References: FarNDone.Core, FarNDone.Server
+        └── References: FarNDone.Core, FarNDone.Server, FarNDone.Platform.Linux
 ```
 
 ### Dependency Rules:
@@ -113,7 +113,7 @@ FarNDone.Desktop (Avalonia UI & Entry Point)
      }
      else if (OperatingSystem.IsLinux())
      {
-         inputInjector = new LinuxUinputInjector();
+         inputInjector = new LinuxInputInjector();
          audioController = new LinuxAudioController();
      }
      else

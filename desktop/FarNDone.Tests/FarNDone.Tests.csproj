@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FarNDone.Core\FarNDone.Core.csproj" />
     <ProjectReference Include="..\FarNDone.Server\FarNDone.Server.csproj" />
+    <ProjectReference Include="..\FarNDone.Platform.Linux\FarNDone.Platform.Linux.csproj" />
   </ItemGroup>
 
 </Project>
