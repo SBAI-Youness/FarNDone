@@ -172,7 +172,8 @@ Next time, just tap the PC in the **Saved PCs** list. No code is needed.
 | Problem | Solution |
 |---|---|
 | The phone can't reach the PC | Check both are on the same Wi-Fi and that port 8765 is open. Guest and university networks often block devices from seeing each other. |
-| Connected, but the cursor doesn't move | `/dev/uinput` permission. Redo Linux step 1 and log out and back in. |
+| Connected, but the cursor doesn't move | `/dev/uinput` permission: the PC window shows a yellow bar saying so. Redo Linux step 1 and log out and back in. |
+| Text typed from the phone comes out wrong (`a` becomes `q`) | Text typing assumes a US QWERTY keyboard layout for now. Slides, arrows and media keys work on every layout. |
 | "Wrong code" or "Code expired" | Use the code currently shown on the PC. It changes every 2 minutes. |
 | "Too many attempts" | Wait 1 minute after 5 wrong codes. |
 | `INSTALL_FAILED_USER_RESTRICTED` | Xiaomi phone: turn on **Install via USB** and tap **Install** on the popup. |

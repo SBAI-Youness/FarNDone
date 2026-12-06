@@ -23,6 +23,13 @@
             </DockPanel>
         </Border>
 
+        <!-- ===== Warning bar: only when something prevents the phone from controlling the PC ===== -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource WarningBackground}"
+                BorderBrush="{StaticResource WarningLine}" BorderThickness="0,0,0,1" Padding="24,10"
+                IsVisible="{Binding Warning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding Warning}" TextWrapping="Wrap" Foreground="{StaticResource Ink}" />
+        </Border>
+
         <!-- ===== Footer ===== -->
         <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,10">
             <TextBlock Text="Keep this window open while you use your phone · Wi-Fi" FontSize="13" />

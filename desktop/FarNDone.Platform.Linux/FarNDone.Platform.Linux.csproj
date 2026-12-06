@@ -4,4 +4,9 @@
     <ProjectReference Include="..\FarNDone.Core\FarNDone.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The tests may use the "internal" helpers (byte layouts, ioctl numbers, wpctl parsing) -->
+    <InternalsVisibleTo Include="FarNDone.Tests" />
+  </ItemGroup>
+
 </Project>

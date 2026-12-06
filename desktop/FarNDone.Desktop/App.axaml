@@ -15,6 +15,8 @@
         <SolidColorBrush x:Key="Outline" Color="#8A8F96" />
         <SolidColorBrush x:Key="TextBody" Color="#2A2E33" />
         <SolidColorBrush x:Key="TextMuted" Color="#4A4F57" />
+        <SolidColorBrush x:Key="WarningBackground" Color="#FFF4D6" />
+        <SolidColorBrush x:Key="WarningLine" Color="#E8C66A" />
     </Application.Resources>
 
     <Application.Styles>

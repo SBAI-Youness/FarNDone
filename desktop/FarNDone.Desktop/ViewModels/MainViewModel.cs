@@ -50,6 +50,10 @@ public partial class MainViewModel : ViewModelBase, IPairingApprover
     [ObservableProperty]
     public partial string ServerStatus { get; set; } = "Starting…";
 
+    /// <summary>A problem to show in a yellow bar under the header (for example a missing permission), or null.</summary>
+    [ObservableProperty]
+    public partial string? Warning { get; set; }
+
     public string Address { get; }
     public int Port { get; }
 

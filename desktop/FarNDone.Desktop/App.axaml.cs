@@ -7,6 +7,8 @@ using FarNDone.Core.Input;
 using FarNDone.Desktop.Services;
 using FarNDone.Desktop.ViewModels;
 using FarNDone.Desktop.Views;
+using FarNDone.Platform.Linux.Audio;
+using FarNDone.Platform.Linux.Input;
 using FarNDone.Server;
 using FarNDone.Server.Security;
 
@@ -33,7 +35,7 @@ public partial class App : Application
             var pairing = new PairingManager(time);
             var devices = new DeviceRegistry(TrustedDevicesFile(), time);
             var phones = new ConnectedPhones();
-            var (input, audio) = CreatePlatform();
+            var (input, audio, platformWarning) = CreatePlatform();
 
             var viewModel = new MainViewModel(pairing, devices, phones, time,
                                               NetworkAddress.FindLocalIPv4(), FarNDoneServer.DefaultPort);
@@ -45,13 +47,19 @@ public partial class App : Application
             // IPAddress.Any: phones on the Wi-Fi network can connect, not only this PC
             _server = new FarNDoneServer(context, IPAddress.Any, FarNDoneServer.DefaultPort);
             viewModel.ServerStatus = StartServer(_server);
+            viewModel.Warning = platformWarning;
 
             desktop.MainWindow = new MainWindow { DataContext = viewModel };
 
             // Closing the window stops the server and disconnects the phones.
             // Task.Run: the stopping happens on another thread, so it can never wait for the
             // window's thread (which is busy closing). 5 seconds at most, then the app closes anyway.
-            desktop.Exit += (_, _) => Task.Run(() => _server.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5));
+            desktop.Exit += (_, _) =>
+            {
+                Task.Run(() => _server.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5));
+                // Removes the virtual mouse/keyboard from the system
+                (input as IDisposable)?.Dispose();
+            };
         }
 
         base.OnFrameworkInitializationCompleted();
@@ -59,12 +67,31 @@ public partial class App : Application
 
     /// <summary>
     /// Chooses the mouse/keyboard and volume code for this system.
-    /// The Linux and Windows versions are not written yet: every system uses the
-    /// console-only versions for now, so the rest of the app can already be tried.
+    /// This is the ONLY place in the whole app that checks which system it runs on.
+    /// Returns a warning for the window when the real control is not available.
     /// </summary>
-    private static (IInputInjector, IAudioController) CreatePlatform()
+    private static (IInputInjector, IAudioController, string?) CreatePlatform()
     {
-        return (new LoggingInputInjector(), new LoggingAudioController());
+        if (OperatingSystem.IsLinux())
+        {
+            var audio = new LinuxAudioController();
+            try
+            {
+                return (new LinuxInputInjector(), audio, null);
+            }
+            catch (Exception error) when (error is UnauthorizedAccessException or IOException)
+            {
+                // Usually the /dev/uinput permission. The app still opens, pairs phones and controls
+                // the volume; the window says what to fix for the mouse and keyboard.
+                return (new LoggingInputInjector(), audio, error.Message);
+            }
+        }
+
+        // The Windows version is not written yet
+        string warning = OperatingSystem.IsWindows()
+            ? "Mouse, keyboard and volume control are not available on Windows yet."
+            : "This system is not supported: mouse, keyboard and volume control are disabled.";
+        return (new LoggingInputInjector(), new LoggingAudioController(), warning);
     }
 
     private static string StartServer(FarNDoneServer server)
