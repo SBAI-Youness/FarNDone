@@ -118,7 +118,7 @@ public sealed class PhoneSession
         }
     }
 
-    /// <summary>The network says the phone is gone (step 4 calls this).</summary>
+    /// <summary>The network says the phone is gone (the WebSocket connection calls this).</summary>
     public void ConnectionLost()
     {
         lock (_lock)

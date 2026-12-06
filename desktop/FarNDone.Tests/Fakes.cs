@@ -12,7 +12,18 @@ public sealed class FakeInputInjector : IInputInjector
 {
     public List<string> Actions { get; } = [];
 
-    public void MoveMouse(int dx, int dy) => Actions.Add($"move {dx} {dy}");
+    /// <summary>When true, MoveMouse fails, like a real mouse device that cannot be written.</summary>
+    public bool Broken { get; set; }
+
+    public void MoveMouse(int dx, int dy)
+    {
+        if (Broken)
+        {
+            throw new IOException("mouse device not available");
+        }
+        Actions.Add($"move {dx} {dy}");
+    }
+
     public void SetMouseButton(MouseButton button, bool down) => Actions.Add($"button {button} {UpDown(down)}");
     public void Scroll(int steps) => Actions.Add($"scroll {steps}");
     public void SetKey(Key key, bool down) => Actions.Add($"key {key} {UpDown(down)}");

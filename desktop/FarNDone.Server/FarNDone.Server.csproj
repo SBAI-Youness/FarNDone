@@ -1,6 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <!-- ASP.NET Core (Kestrel web server + WebSockets). It comes with the .NET SDK:
+         this is not a NuGet package, nothing is downloaded. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\FarNDone.Core\FarNDone.Core.csproj" />
   </ItemGroup>
 
