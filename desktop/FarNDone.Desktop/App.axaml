@@ -17,6 +17,8 @@
         <SolidColorBrush x:Key="TextMuted" Color="#4A4F57" />
         <SolidColorBrush x:Key="WarningBackground" Color="#FFF4D6" />
         <SolidColorBrush x:Key="WarningLine" Color="#E8C66A" />
+        <SolidColorBrush x:Key="Danger" Color="#D32F2F" />            
+        <SolidColorBrush x:Key="DangerBackground" Color="#cc3d2d" />  
     </Application.Resources>
 
     <Application.Styles>
@@ -61,7 +63,7 @@
             <Setter Property="Foreground" Value="White" />
         </Style>
 
-        <!-- White button with a grey border (Deny, Remove) -->
+        <!-- White button with a grey border (Deny) -->
         <Style Selector="Button.outline">
             <Setter Property="Background" Value="{StaticResource Card}" />
             <Setter Property="Foreground" Value="{StaticResource Ink}" />
@@ -79,5 +81,17 @@
             <Setter Property="Background" Value="{StaticResource Line}" />
             <Setter Property="Foreground" Value="{StaticResource Ink}" />
         </Style>
+
+        <!-- White button with a red border and red text (Remove) -->
+       <Style Selector="Button.danger">
+    <Setter Property="Background" Value="{StaticResource Card}" />    
+    <Setter Property="Foreground" Value="{StaticResource Danger}" />   
+    <Setter Property="BorderBrush" Value="{StaticResource Danger}" />  
+    <Setter Property="BorderThickness" Value="1" />                    
+    <Setter Property="CornerRadius" Value="0" />                       
+    <Setter Property="Padding" Value="12,5" />                         
+    <Setter Property="FontSize" Value="13" />                          
+    <Setter Property="FontWeight" Value="Normal" />                    
+</Style>
     </Application.Styles>
 </Application>
