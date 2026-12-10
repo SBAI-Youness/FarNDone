@@ -89,7 +89,7 @@
                                     <DockPanel>
                                         <!-- The button lives in a row, but its command is on the window's ViewModel:
                                              "$parent[Window]" climbs up to the window to find it -->
-                                        <Button DockPanel.Dock="Right" Classes="outline" Content="Remove" Margin="14,0,0,0"
+                                        <Button DockPanel.Dock="Right" Classes="danger" Content="Remove" Margin="14,0,0,0"
                                                 Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).RemoveDeviceCommand}"
                                                 CommandParameter="{Binding}" />
                                         <TextBlock DockPanel.Dock="Right" Classes="status" Classes.connected="{Binding IsConnected}"
