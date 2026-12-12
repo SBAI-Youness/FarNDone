@@ -335,6 +335,85 @@ public class PhoneSessionTests : IDisposable
         Assert.Equal(ServerMessages.State(new(55, false)), phone.Sent[^1]);
     }
 
+    // ----- Login time limit -----
+
+    [Fact]
+    public void LoginTimeUp_ClosesAPhoneThatDidNotLogIn()
+    {
+        var (session, phone) = Connect();
+        session.HandleMessage("""{"v":1,"t":"ping","id":1}"""); // a ping does not give more time
+
+        session.LoginTimeUp();
+
+        Assert.True(phone.Closed);
+        Assert.Equal(SessionState.Closed, session.State);
+    }
+
+    [Fact]
+    public void LoginTimeUp_DoesNotCloseATrustedPhone()
+    {
+        var (session, phone) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+
+        session.LoginTimeUp();
+
+        Assert.False(phone.Closed);
+        Assert.Equal(SessionState.Authenticated, session.State);
+    }
+
+    [Fact]
+    public void LoginTimeUp_DoesNotCloseAPhoneWaitingForAllow()
+    {
+        // The right code was sent: the owner may take more than 10 seconds to click Allow
+        var (session, phone) = WaitForApproval();
+
+        session.LoginTimeUp();
+
+        Assert.False(phone.Closed);
+        Assert.Equal(SessionState.WaitingForApproval, session.State);
+    }
+
+    // ----- Buttons and keys held when the phone leaves -----
+
+    [Fact]
+    public void PhoneLost_ReleasesTheButtonsAndKeysItHeld()
+    {
+        var (session, _) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+        session.HandleMessage("""{"v":1,"t":"btn","btn":"left","down":true}""");   // a drag started...
+        session.HandleMessage("""{"v":1,"t":"key","code":"ArrowRight","down":true}""");
+
+        session.ConnectionLost();                                                // ...and the Wi-Fi was lost
+
+        Assert.Equal(["button Left down", "key ArrowRight down", "button Left up", "key ArrowRight up"], _input.Actions);
+    }
+
+    [Fact]
+    public void PhoneLost_DoesNotReleaseWhatWasAlreadyReleased()
+    {
+        var (session, _) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+        session.HandleMessage("""{"v":1,"t":"btn","btn":"left","down":true}""");
+        session.HandleMessage("""{"v":1,"t":"btn","btn":"left","down":false}""");
+
+        session.ConnectionLost();
+
+        Assert.Equal(["button Left down", "button Left up"], _input.Actions);
+    }
+
+    [Fact]
+    public void RemovedPhone_ReleasesTheButtonsItHeld()
+    {
+        var (session, phone) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+        session.HandleMessage("""{"v":1,"t":"btn","btn":"right","down":true}""");
+
+        session.Disconnect(); // the owner clicked Remove in the PC window
+
+        Assert.True(phone.Closed);
+        Assert.Equal(["button Right down", "button Right up"], _input.Actions);
+    }
+
     // ----- Helpers -----
 
     private (PhoneSession Session, FakePhoneConnection Phone) Connect()

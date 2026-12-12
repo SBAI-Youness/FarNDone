@@ -19,12 +19,15 @@ public sealed class FarNDoneServer : IAsyncDisposable
 
     private readonly WebApplication _app;
     private readonly ServerContext _context;
+    private readonly TimeSpan _loginTimeout;
 
     /// <param name="address">IPAddress.Any to accept phones on the network, IPAddress.Loopback for tests.</param>
     /// <param name="port">8765 normally; 0 lets the system pick a free port (useful for tests).</param>
-    public FarNDoneServer(ServerContext context, IPAddress address, int port)
+    /// <param name="loginTimeout">Normally <see cref="PhoneSession.LoginTimeout"/>; shorter in tests, so they do not wait 10 s.</param>
+    public FarNDoneServer(ServerContext context, IPAddress address, int port, TimeSpan? loginTimeout = null)
     {
         _context = context;
+        _loginTimeout = loginTimeout ?? PhoneSession.LoginTimeout;
 
         // "Slim" = only the basics: no MVC, no Razor pages, nothing we do not use
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder();
@@ -82,6 +85,10 @@ public sealed class FarNDoneServer : IAsyncDisposable
         var connection = new WebSocketConnection(socket, _app.Lifetime.ApplicationStopping);
         var session = new PhoneSession(connection, _context);
         _context.Phones.Add(session);
+
+        // After the login time, a phone that did not send its code or token is closed.
+        // "using": when the phone leaves earlier, the timer is cancelled.
+        using var loginTimer = new Timer(_ => session.LoginTimeUp(), null, _loginTimeout, Timeout.InfiniteTimeSpan);
         try
         {
             await connection.RunAsync(session, _app.Logger);

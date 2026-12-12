@@ -43,12 +43,22 @@ public sealed record ServerContext(
 /// </summary>
 public sealed class PhoneSession
 {
+    /// <summary>
+    /// A new connection has this long to send its code or token. Otherwise it is closed, so a stranger
+    /// on the network cannot keep hundreds of connections open for free. The Android app sends its
+    /// "auth" right after connecting, so 10 seconds is plenty.
+    /// </summary>
+    public static readonly TimeSpan LoginTimeout = TimeSpan.FromSeconds(10);
+
     private readonly IPhoneConnection _connection;
     private readonly ServerContext _context;
 
     // Messages arrive on the network thread, but Allow/Deny come from the window's thread.
     // The lock makes them take turns, so the state never changes twice at the same time.
     private readonly Lock _lock = new();
+
+    // The buttons and keys this phone holds down, released if it leaves in the middle
+    private readonly HeldInputs _held = new();
 
     public PhoneSession(IPhoneConnection connection, ServerContext context)
     {
@@ -77,6 +87,9 @@ public sealed class PhoneSession
                     // A trusted phone with a small bug should not be disconnected: we ignore bad messages
                     if (result.IsValid)
                     {
+                        // Written down BEFORE running it: if the PC fails half-way,
+                        // we still try to release the button when the phone leaves
+                        _held.Track(result.Message);
                         SendIfNotNull(_context.Commands.Execute(result.Message));
                     }
                     break;
@@ -140,7 +153,24 @@ public sealed class PhoneSession
     {
         lock (_lock)
         {
+            ReleaseHeldInputs();
             State = SessionState.Closed;
+        }
+    }
+
+    /// <summary>
+    /// Called by the server when <see cref="LoginTimeout"/> has passed since the phone connected.
+    /// A phone that still has not sent its code or token is disconnected.
+    /// A phone waiting for Allow is NOT: it did send the right code, and the owner may take a moment to click.
+    /// </summary>
+    public void LoginTimeUp()
+    {
+        lock (_lock)
+        {
+            if (State == SessionState.NotAuthenticated)
+            {
+                Close();
+            }
         }
     }
 
@@ -224,8 +254,26 @@ public sealed class PhoneSession
 
     private void Close()
     {
+        ReleaseHeldInputs();
         State = SessionState.Closed;
         _connection.Close();
+    }
+
+    /// <summary>Releases every button and key this phone was still holding.</summary>
+    private void ReleaseHeldInputs()
+    {
+        foreach (ClientMessage release in _held.TakeReleases())
+        {
+            try
+            {
+                _context.Commands.Execute(release);
+            }
+            catch (Exception error) when (error is IOException or ObjectDisposedException)
+            {
+                // The mouse device is broken or already removed (the app is closing):
+                // there is nothing left to release, and the phone is leaving anyway
+            }
+        }
     }
 
     private void SendIfNotNull(string? json)

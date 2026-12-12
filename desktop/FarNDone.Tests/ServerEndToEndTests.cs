@@ -28,15 +28,16 @@ public class ServerEndToEndTests : IAsyncLifetime
     private readonly ConnectedPhones _phones = new();
     private readonly PairingManager _pairing;
     private readonly DeviceRegistry _devices;
+    private readonly ServerContext _context;
     private readonly FarNDoneServer _server;
 
     public ServerEndToEndTests()
     {
         _pairing = new PairingManager(_time);
         _devices = new DeviceRegistry(Path.Combine(_folder, "trusted_devices.json"), _time);
-        var context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, _phones, "Fedora");
+        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, _phones, "Fedora");
         // Port 0: the system picks a free port, so tests never fight over 8765
-        _server = new FarNDoneServer(context, IPAddress.Loopback, 0);
+        _server = new FarNDoneServer(_context, IPAddress.Loopback, 0);
     }
 
     public Task InitializeAsync() => _server.StartAsync();
@@ -205,6 +206,31 @@ public class ServerEndToEndTests : IAsyncLifetime
 
         await AssertClosedByServerAsync(phone);
         Assert.Empty(_devices.Devices);
+    }
+
+    [Fact]
+    public async Task SilentConnection_IsClosedAfterTheLoginTime()
+    {
+        // A second server with a short login time, so the test does not wait 10 seconds
+        await using var server = new FarNDoneServer(_context, IPAddress.Loopback, 0, TimeSpan.FromMilliseconds(200));
+        await server.StartAsync();
+        using var stranger = new ClientWebSocket();
+        await stranger.ConnectAsync(new Uri($"ws://127.0.0.1:{server.Port}/ws"), CancellationToken.None);
+
+        // It sends nothing at all...
+        await AssertClosedByServerAsync(stranger);
+    }
+
+    [Fact]
+    public async Task PhoneLostDuringADrag_TheButtonIsReleased()
+    {
+        using var phone = await ConnectTrustedPhoneAsync();
+        await SendAsync(phone, """{"v":1,"t":"btn","btn":"left","down":true}""");
+        await PingAsync(phone, 1); // the press is done on the PC
+
+        phone.Abort(); // the phone vanishes without saying goodbye, like when the Wi-Fi is lost
+
+        await WaitUntilAsync(() => _input.Actions.Contains("button Left up"));
     }
 
     // ----- The list of connected phones -----
