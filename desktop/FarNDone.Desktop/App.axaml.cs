@@ -9,6 +9,7 @@ using FarNDone.Desktop.ViewModels;
 using FarNDone.Desktop.Views;
 using FarNDone.Platform.Linux.Audio;
 using FarNDone.Platform.Linux.Input;
+using FarNDone.Platform.Linux.Pointer;
 using FarNDone.Server;
 using FarNDone.Server.Security;
 
@@ -36,12 +37,13 @@ public partial class App : Application
             var devices = new DeviceRegistry(TrustedDevicesFile(), time);
             var phones = new ConnectedPhones();
             var (input, audio, platformWarning) = CreatePlatform();
+            ILaserPointer laser = CreateLaserPointer();
 
             var viewModel = new MainViewModel(pairing, devices, phones, time,
                                               NetworkAddress.FindLocalIPv4(), FarNDoneServer.DefaultPort);
 
             // The ViewModel is also the "approver": it shows the Allow / Deny card
-            var context = new ServerContext(pairing, devices, new CommandDispatcher(input, audio),
+            var context = new ServerContext(pairing, devices, new CommandDispatcher(input, audio, laser),
                                             viewModel, phones, Environment.MachineName);
 
             // IPAddress.Any: phones on the Wi-Fi network can connect, not only this PC
@@ -57,8 +59,9 @@ public partial class App : Application
             desktop.Exit += (_, _) =>
             {
                 Task.Run(() => _server.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(5));
-                // Removes the virtual mouse/keyboard from the system
+                // Removes the virtual mouse/keyboard from the system, and the red dot
                 (input as IDisposable)?.Dispose();
+                (laser as IDisposable)?.Dispose();
             };
         }
 
@@ -92,6 +95,26 @@ public partial class App : Application
             ? "Mouse, keyboard and volume control are not available on Windows yet."
             : "This system is not supported: mouse, keyboard and volume control are disabled.";
         return (new LoggingInputInjector(), new LoggingAudioController(), warning);
+    }
+
+    /// <summary>
+    /// The red laser dot. On Linux it is drawn with X11; Wayland desktops do not let an app
+    /// draw above the others or hide the cursor, so there the gyroscope only moves the normal cursor.
+    /// </summary>
+    private static ILaserPointer CreateLaserPointer()
+    {
+        if (OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("XDG_SESSION_TYPE") != "wayland")
+        {
+            try
+            {
+                return new X11LaserPointer();
+            }
+            catch (Exception error) when (error is InvalidOperationException or DllNotFoundException)
+            {
+                Console.WriteLine($"[laser] red dot not available: {error.Message}");
+            }
+        }
+        return new LoggingLaserPointer();
     }
 
     private static string StartServer(FarNDoneServer server)

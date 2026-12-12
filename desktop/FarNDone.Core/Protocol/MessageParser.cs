@@ -59,6 +59,7 @@ public static class MessageParser
             "media" => ParseMedia(message),
             "slide" => ParseSlide(message),
             "ptr" => ParsePointer(message),
+            "laser" => ParseLaser(message),
             "ping" => ParsePing(message),
             _ => Fail("missing or unknown \"t\""),
         };
@@ -226,6 +227,16 @@ public static class MessageParser
             return Fail("ptr: \"dx\" and \"dy\" must be numbers from -500 to 500");
         }
         return Ok(new PointerMessage((int)Math.Round(dx.Value), (int)Math.Round(dy.Value)));
+    }
+
+    private static ParseResult ParseLaser(JsonElement message)
+    {
+        bool? on = ReadBool(message, "on");
+        if (on == null)
+        {
+            return Fail("laser: \"on\" must be true or false");
+        }
+        return Ok(new LaserMessage(on.Value));
     }
 
     private static ParseResult ParsePing(JsonElement message)

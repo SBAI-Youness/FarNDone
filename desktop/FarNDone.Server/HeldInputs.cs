@@ -4,16 +4,18 @@ using FarNDone.Core.Protocol;
 namespace FarNDone.Server;
 
 /// <summary>
-/// Remembers which mouse buttons and keys ONE phone is holding down right now.
-/// If the phone disappears in the middle of a drag (Wi-Fi lost, app killed), we release them.
-/// Otherwise the PC would keep the button pressed until someone clicks with the real mouse.
+/// Remembers which mouse buttons and keys ONE phone is holding down right now, and whether
+/// its laser pointer is on. If the phone disappears in the middle of a drag (Wi-Fi lost, app killed),
+/// we release them. Otherwise the PC would keep the button pressed (or the red dot on screen)
+/// until someone notices.
 /// </summary>
 internal sealed class HeldInputs
 {
     private readonly HashSet<MouseButton> _buttons = [];
     private readonly HashSet<Key> _keys = [];
+    private bool _laserOn;
 
-    /// <summary>Called for every command of the phone. Only "btn" and "key" change something.</summary>
+    /// <summary>Called for every command of the phone. Only "btn", "key" and "laser" change something.</summary>
     public void Track(ClientMessage message)
     {
         switch (message)
@@ -29,6 +31,9 @@ internal sealed class HeldInputs
                 break;
             case KeyMessage key:
                 _keys.Remove(key.Key);
+                break;
+            case LaserMessage laser:
+                _laserOn = laser.On;
                 break;
         }
     }
@@ -49,8 +54,14 @@ internal sealed class HeldInputs
             releases.Add(new KeyMessage(key, Down: false));
         }
 
+        if (_laserOn)
+        {
+            releases.Add(new LaserMessage(On: false));
+        }
+
         _buttons.Clear();
         _keys.Clear();
+        _laserOn = false;
         return releases;
     }
 }

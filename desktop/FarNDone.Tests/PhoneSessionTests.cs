@@ -26,7 +26,7 @@ public class PhoneSessionTests : IDisposable
     {
         _pairing = new PairingManager(_time);
         _devices = new DeviceRegistry(Path.Combine(_folder, "trusted_devices.json"), _time);
-        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, new ConnectedPhones(), "Fedora");
+        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio, new FakeLaserPointer(_input.Actions)), _approver, new ConnectedPhones(), "Fedora");
     }
 
     public void Dispose()
@@ -412,6 +412,31 @@ public class PhoneSessionTests : IDisposable
 
         Assert.True(phone.Closed);
         Assert.Equal(["button Right down", "button Right up"], _input.Actions);
+    }
+
+    [Fact]
+    public void PhoneLost_WithTheLaserOn_HidesTheRedDot()
+    {
+        var (session, _) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+        session.HandleMessage("""{"v":1,"t":"laser","on":true}""");
+
+        session.ConnectionLost(); // the phone left while the pointer button was held
+
+        Assert.Equal(["laser on", "laser off"], _input.Actions);
+    }
+
+    [Fact]
+    public void LaserAlreadyOff_IsNotHiddenAgain()
+    {
+        var (session, _) = Connect();
+        session.HandleMessage(SendToken(PairAPhone()));
+        session.HandleMessage("""{"v":1,"t":"laser","on":true}""");
+        session.HandleMessage("""{"v":1,"t":"laser","on":false}""");
+
+        session.ConnectionLost();
+
+        Assert.Equal(["laser on", "laser off"], _input.Actions);
     }
 
     // ----- Helpers -----
