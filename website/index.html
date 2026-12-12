@@ -139,7 +139,10 @@
                 <button class="app-btn app-btn--toggle" data-transport="bluetooth">Bluetooth</button>
               </div>
               <p class="app-label">Saved PCs</p>
-              <button class="app-card" data-pc="fedora"><span>Fedora (Youness)</span><b class="is-on">Online</b></button>
+              <div class="app-card app-card--split">
+                <button class="app-card__main" type="button" data-pc="fedora"><span>Fedora (Youness)</span><b class="is-on">Connected</b></button>
+                <button class="app-btn-remove" type="button" data-remove="fedora">Remove</button>
+              </div>
               <button class="app-card" data-pc="windows"><span>Windows 11 (Taha)</span><b>Offline</b></button>
               <p class="app-hint">Nearby PCs are found automatically on the same Wi-Fi.</p>
             </section>
