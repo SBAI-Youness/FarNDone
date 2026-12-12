@@ -18,7 +18,7 @@
 <!-- ============================ Top bar ============================ -->
 <header class="topbar">
   <div class="wrap topbar__inner">
-    <a class="logo" href="#top" aria-label="FarNDone home">Far<span>N</span>Done</a>
+    <a class="logo" href="#top" aria-label="FarNDone home"><img class="logo__mark" src="img/logo-mark.png" alt="" width="452" height="269">Far<span>N</span>Done</a>
     <!-- Phones: the links fold into this menu button -->
     <button class="topbar__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="topLinks">
       <span></span><span></span><span></span>
@@ -42,6 +42,9 @@
 
   <!-- ============================ Hero ============================ -->
   <section class="hero wrap">
+    <!-- The logo mark: decorative (the name is already in the top bar), so alt="" -->
+    <img class="hero__logo" src="img/logo-mark.png" alt="" width="452" height="269">
+    <div class="hero__text">
     <p class="kicker">Open-source PC remote control</p>
     <h1>Your phone is the remote.<br>Your PC does the rest.</h1>
     <p class="hero__lead">
@@ -59,6 +62,7 @@
       <li><b>Wi-Fi</b> or <b>Bluetooth</b></li>
       <li><b>No</b> cloud, no account</li>
     </ul>
+    </div>
   </section>
 
   <!-- ============================ Live demo ============================ -->
@@ -533,7 +537,7 @@
 <!-- ============================ Footer ============================ -->
 <footer class="footer">
   <div class="wrap footer__inner">
-    <a class="logo" href="#top">Far<span>N</span>Done</a>
+    <a class="logo" href="#top" aria-label="FarNDone home"><img class="logo__mark" src="img/logo-mark.png" alt="" width="452" height="269">Far<span>N</span>Done</a>
     <p>GPL-3.0 · <a href="https://github.com/SBAI-Youness/FarNDone" target="_blank" rel="noopener">github.com/SBAI-Youness/FarNDone</a></p>
     <p class="footer__note">Inter font © The Inter Project Authors, <a href="fonts/LICENSE-Inter.txt">SIL OFL 1.1</a></p>
   </div>
