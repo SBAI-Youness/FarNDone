@@ -116,6 +116,18 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Pairing progress or error: "Connecting…", "Now click Allow…", "Wrong code…" -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textColor="@color/accent"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnConnect"
         style="@style/FarNDone.Button.Primary"

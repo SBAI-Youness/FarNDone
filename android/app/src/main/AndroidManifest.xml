@@ -4,6 +4,15 @@
     <!-- Permissions for the app to access the internet and camera -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Android 17+: needed to reach a device on the same Wi-Fi (our PC). Asked at runtime -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- "Keep connected when screen is off": a foreground service of type "connected device".
+         Android requires one of a few permissions for this type; CHANGE_NETWORK_STATE is the
+         simplest (granted automatically, nothing is asked to the user) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
 
     <!-- The camera is only used to scan the QR code; pairing also works with
          the manual code, so phones and tablets without a camera can still install the app -->
@@ -47,6 +56,12 @@
         <activity
             android:name=".MediaActivity"
             android:exported="false" />
+
+        <!-- Keeps the app alive while connected and the screen is off -->
+        <service
+            android:name=".services.KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
     </application>
 
 </manifest>

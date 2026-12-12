@@ -14,9 +14,15 @@
     <string name="connect_bluetooth">Bluetooth</string>
     <string name="connect_saved_pcs">Saved PCs</string>
     <string name="connect_no_saved_pcs">No saved PCs yet. Tap Scan QR code to pair with your PC.</string>
-    <string name="connect_nearby_hint">Nearby PCs are found automatically on the same Wi-Fi.</string>
-    <string name="pc_online">Online</string>
-    <string name="pc_offline">Offline</string>
+    <string name="connect_nearby_hint">Tap a saved PC to reconnect. Long press to forget it.</string>
+    <string name="pc_connected">Connected</string>
+    <string name="pc_connecting">Connecting…</string>
+    <string name="pc_tap_to_connect">Tap to connect</string>
+    <string name="bluetooth_not_available">Bluetooth is not available yet. The phone and the PC connect over Wi-Fi.</string>
+    <!-- Example: "Forget Fedora?" -->
+    <string name="forget_pc_title">Forget %1$s?</string>
+    <string name="forget_pc_message">To use this PC again, you will need to pair with a new code.</string>
+    <string name="forget_pc_confirm">Forget</string>
 
     <!-- Shared -->
     <string name="back">Back</string>
@@ -28,6 +34,9 @@
     <string name="scan_instruction_body">Open FarNDone on your PC, then scan the code shown in its window. Keep both devices on the same Wi-Fi, or turn Bluetooth on.</string>
     <string name="scan_looking">Looking for a code…</string>
     <string name="scan_enter_manually">Enter code manually</string>
+    <string name="scan_camera_denied">The camera is needed to scan the code. You can also enter the code manually.</string>
+    <string name="scan_camera_unavailable">The camera cannot be opened. Enter the code manually.</string>
+    <string name="scan_not_farndone">This is not a FarNDone code. Scan the code shown in the FarNDone window on your PC.</string>
 
     <!-- Enter code manually screen -->
     <string name="manual_title">Enter code manually</string>
@@ -49,6 +58,7 @@
     <!-- Example: "Fedora · 12 ms" -->
     <string name="trackpad_badge">%1$s · %2$d ms</string>
     <string name="trackpad_not_connected">Not connected</string>
+    <string name="badge_reconnecting">Reconnecting…</string>
 
     <!-- Presentation screen -->
     <!-- Example: "Slide 3 · Notes" -->
@@ -63,11 +73,14 @@
     <string name="presentation_black_screen">Black screen</string>
     <string name="presentation_end">End</string>
     <string name="presentation_pointer">Hold to use laser pointer (gyro)</string>
+    <string name="pointer_no_gyroscope">This phone has no gyroscope, so the laser pointer cannot work.</string>
 
     <!-- Media and settings screen -->
     <string name="media_pc_volume">PC volume</string>
     <!-- Example: "60%" -->
     <string name="media_volume_percent">%1$d%%</string>
+    <string name="media_volume_muted">Muted</string>
+    <string name="media_volume_unknown">–</string>
     <string name="media_vol_down">Vol -</string>
     <string name="media_mute">Mute</string>
     <string name="media_vol_up">Vol +</string>
@@ -88,4 +101,26 @@
     <string name="title_trackpad">Trackpad</string>
     <string name="title_presentation">Presentation</string>
     <string name="title_media">Media and settings</string>
+
+    <!-- Connection -->
+    <string name="status_connecting">Connecting to your PC…</string>
+    <string name="status_waiting_approval">Now click Allow in the FarNDone window on your PC.</string>
+    <string name="not_connected_toast">Not connected to a PC. Connect from the Connect tab.</string>
+    <string name="manual_error_address">Type the PC address, like 192.168.1.42</string>
+    <string name="manual_error_port">A port from 1 to 65535</string>
+    <string name="manual_error_code">The code has 6 digits</string>
+    <string name="error_bad_code">Wrong code. Type the code shown on your PC.</string>
+    <string name="error_expired">This code expired. Use the new code shown on your PC.</string>
+    <string name="error_denied">Your PC refused this phone.</string>
+    <string name="error_bad_token">Your PC no longer trusts this phone. Pair again with a new code.</string>
+    <string name="error_too_many_attempts">Too many wrong codes. Wait 1 minute, then try again.</string>
+    <string name="error_refused">Your PC refused the connection.</string>
+    <string name="error_unreachable">Cannot reach your PC. Check the address, and that the phone and the PC are on the same Wi-Fi.</string>
+    <string name="error_connection_lost">Connection to your PC lost.</string>
+    <string name="error_local_network">FarNDone needs the \"local network\" permission to reach your PC.</string>
+
+    <!-- "Keep connected when screen is off" notification -->
+    <string name="keep_alive_channel">Connection to your PC</string>
+    <string name="keep_alive_title">FarNDone is connected</string>
+    <string name="keep_alive_text">The remote stays connected while the screen is off.</string>
 </resources>

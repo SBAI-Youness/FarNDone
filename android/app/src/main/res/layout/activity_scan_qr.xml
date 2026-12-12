@@ -2,6 +2,7 @@
 <!-- Scan QR screen (design: assets/canvas/3 - Phone Scan QR code.png).
      Dark, so the camera image stands out. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/root"
     android:layout_width="match_parent"
@@ -40,7 +41,7 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Camera box. The camera image will be added inside it in the camera step. -->
+    <!-- Camera box: the camera image, with the blue corners on top -->
     <FrameLayout
         android:id="@+id/cameraBox"
         android:layout_width="280dp"
@@ -56,6 +57,13 @@
             android:text="@string/scan_camera_placeholder"
             android:textColor="@color/scan_text"
             android:textSize="14sp" />
+
+        <!-- The live camera image (CameraX). It covers the placeholder once the camera starts -->
+        <androidx.camera.view.PreviewView
+            android:id="@+id/cameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:scaleType="fillCenter" />
 
         <!-- Blue corners, drawn on top of the camera image -->
         <View
