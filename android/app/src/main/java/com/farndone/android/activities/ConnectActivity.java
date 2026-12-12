@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.farndone.android.R;
 import com.farndone.android.databinding.ActivityConnectBinding;
 import com.farndone.android.databinding.ItemSavedPcBinding;
 import com.farndone.android.network.ConnectionManager;

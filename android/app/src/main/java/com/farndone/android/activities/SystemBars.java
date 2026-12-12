@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.graphics.Color;
 import android.view.View;
@@ -9,6 +9,8 @@ import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.farndone.android.R;
 
 /**
  * Since Android 15 apps are drawn behind the status bar and the navigation bar.

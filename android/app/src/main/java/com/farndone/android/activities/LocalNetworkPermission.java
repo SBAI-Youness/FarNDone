@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
@@ -9,6 +9,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+
+import com.farndone.android.R;
 
 /**
  * Since Android 17, an app must ask the user before talking to devices on the same Wi-Fi

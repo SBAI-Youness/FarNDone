@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.Manifest;
 import android.content.Intent;
@@ -19,6 +19,7 @@ import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
 
+import com.farndone.android.R;
 import com.farndone.android.databinding.ActivityScanQrBinding;
 import com.farndone.android.network.ConnectionManager;
 import com.farndone.android.network.PairingInput;

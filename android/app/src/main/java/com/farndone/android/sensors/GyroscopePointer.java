@@ -7,7 +7,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 
 import com.farndone.android.network.ConnectionManager;
-import com.farndone.android.network.Protocol;
+import com.farndone.android.network.MessageParser;
 
 /**
  * The laser pointer: while the button is held, reads the gyroscope and moves the PC cursor.
@@ -53,7 +53,7 @@ public final class GyroscopePointer implements SensorEventListener {
         lastTimestamp = 0;
         running = true;
         // The PC replaces its cursor with a red dot while the button is held
-        connection.send(Protocol.laser(true));
+        connection.send(MessageParser.laser(true));
         // GAME = about 50 readings per second: smooth, without wasting battery
         sensors.registerListener(this, gyroscope, SensorManager.SENSOR_DELAY_GAME);
         if (gravitySensor != null) {
@@ -65,7 +65,7 @@ public final class GyroscopePointer implements SensorEventListener {
         sensors.unregisterListener(this);
         if (running) {
             running = false;
-            connection.send(Protocol.laser(false));
+            connection.send(MessageParser.laser(false));
         }
     }
 
@@ -84,7 +84,7 @@ public final class GyroscopePointer implements SensorEventListener {
             float yawRate = event.values[0] * up[0] + event.values[1] * up[1] + event.values[2] * up[2];
             int[] move = maths.update(pitchRate, yawRate, seconds);
             if (move[0] != 0 || move[1] != 0) {
-                connection.send(Protocol.pointer(move[0], move[1]));
+                connection.send(MessageParser.pointer(move[0], move[1]));
             }
         }
         lastTimestamp = event.timestamp;

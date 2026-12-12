@@ -1,9 +1,10 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.content.Context;
 import android.os.SystemClock;
 import android.widget.Toast;
 
+import com.farndone.android.R;
 import com.farndone.android.network.ConnectionManager;
 
 /**

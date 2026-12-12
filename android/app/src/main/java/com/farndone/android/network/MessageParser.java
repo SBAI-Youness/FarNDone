@@ -4,13 +4,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Builds the JSON messages the phone sends to the PC (see docs/PROTOCOL.md).
- * Every message is written here and nowhere else, so a typo can't hide inside a screen.
+ * Writes the JSON messages the phone sends to the PC, and reads the ones the PC sends back
+ * (see docs/PROTOCOL.md). Every message is handled here and nowhere else, so a typo can't hide
+ * inside a screen.
  *
  * The PC refuses any value out of range. So we keep every number inside the limits here:
  * a fast finger flick can never send a message the PC would refuse.
  */
-public final class Protocol {
+public final class MessageParser {
 
     public static final int VERSION = 1;
 
@@ -39,7 +40,7 @@ public final class Protocol {
     public static final String MEDIA_NEXT = "next";
     public static final String MEDIA_PREVIOUS = "prev";
 
-    private Protocol() {
+    private MessageParser() {
     }
 
     /** First pairing, with the 6-digit code shown on the PC. */
@@ -105,6 +106,19 @@ public final class Protocol {
             clean = clean.substring(0, MAX_DEVICE_NAME).trim();
         }
         return clean.isEmpty() ? "Android phone" : clean;
+    }
+
+    /**
+     * Reads a message from the PC. Returns null if it is not a JSON object of our protocol
+     * version: such a message is simply ignored.
+     */
+    public static JSONObject parse(String text) {
+        try {
+            JSONObject message = new JSONObject(text);
+            return message.optInt("v") == VERSION ? message : null;
+        } catch (JSONException e) {
+            return null;
+        }
     }
 
     static int limit(int value, int max) {

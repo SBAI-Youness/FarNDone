@@ -16,7 +16,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 
-import com.farndone.android.ConnectActivity;
+import com.farndone.android.activities.ConnectActivity;
 import com.farndone.android.R;
 
 /**

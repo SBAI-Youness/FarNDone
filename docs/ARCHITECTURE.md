@@ -127,7 +127,7 @@ FarNDone.Desktop (Avalonia UI & Entry Point)
 
 ## 3. Android Client Layout (Java)
 
-The Android application is built with vanilla Java (minSdk 26, targetSdk 35) following standard Android patterns:
+The Android application is built with vanilla Java (minSdk 26, targetSdk 37) following standard Android patterns:
 
 ```
 app/src/main/java/com/farndone/android/
@@ -137,19 +137,37 @@ app/src/main/java/com/farndone/android/
 │   ├── ManualCodeActivity.java    # Fallback: Manual IP, port, and 6-digit code entry
 │   ├── TrackpadActivity.java      # Virtual trackpad, scroll strip, and mouse click buttons
 │   ├── PresentationActivity.java  # Slide navigation, timer, notes, and gyro laser pointer
-│   └── MediaActivity.java         # Media playback buttons, volume controls, app settings
+│   ├── MediaActivity.java         # Media playback buttons, volume controls, app settings
+│   ├── BottomNav.java             # The bottom bar shared by the 4 main screens
+│   ├── SystemBars.java            # Edge-to-edge layout under the status and navigation bars
+│   ├── PairingProgress.java       # Pairing status messages shared by the QR and manual screens
+│   ├── LocalNetworkPermission.java # Asks for the "local network" permission (Android 17+)
+│   └── Remote.java                # Sends a command, or tells the user why nothing happened
 │
 ├── network/
 │   ├── ConnectionManager.java     # Thread-safe Singleton managing the active OkHttp WebSocket
 │   ├── MessageParser.java         # JSON serialization and deserialization
-│   └── NsdDiscoveryManager.java   # mDNS / Network Service Discovery for finding PCs on LAN
+│   ├── PairingInput.java          # Checks the address, port and code; reads the QR code
+│   ├── SavedPc.java               # One paired PC: name, address, port, token
+│   ├── SavedPcs.java              # The list of paired PCs, stored on the phone
+│   └── NsdDiscoveryManager.java   # (planned) mDNS / Network Service Discovery for finding PCs on LAN
 │
 ├── services/
 │   └── KeepAliveService.java      # Foreground service keeping the WebSocket alive when screen is off
 │
-└── sensors/
-    └── GyroscopePointer.java      # SensorEventListener applying calibration and exponential smoothing
+├── sensors/
+│   ├── GyroscopePointer.java      # SensorEventListener: gyroscope + gravity -> laser pointer moves
+│   └── GyroToCursor.java          # Dead zone and exponential smoothing (plain Java, unit-tested)
+│
+├── gestures/
+│   ├── TrackpadGestures.java      # Tap, double tap, two-finger tap, drag (plain Java, unit-tested)
+│   └── ScrollConverter.java       # Finger distance -> scroll steps
+│
+└── Settings.java                  # Cursor speed, natural scrolling, keep connected (used everywhere)
 ```
+
+The `gestures/` and `sensors/` maths classes do not use Android: they are tested on the computer
+(`app/src/test/`), without a phone.
 
 ### Navigation & State Sharing:
 - **Navigation Flow**:
