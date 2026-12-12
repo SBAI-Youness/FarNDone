@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.os.Bundle;
 import android.view.View;
@@ -7,6 +7,7 @@ import android.view.inputmethod.InputMethodManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.farndone.android.R;
 import com.farndone.android.databinding.ActivityManualCodeBinding;
 import com.farndone.android.network.ConnectionManager;
 import com.farndone.android.network.PairingInput;

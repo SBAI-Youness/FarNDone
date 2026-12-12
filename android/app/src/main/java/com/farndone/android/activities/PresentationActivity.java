@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
@@ -11,9 +11,10 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.farndone.android.R;
 import com.farndone.android.databinding.ActivityPresentationBinding;
 import com.farndone.android.network.ConnectionManager;
-import com.farndone.android.network.Protocol;
+import com.farndone.android.network.MessageParser;
 import com.farndone.android.sensors.GyroscopePointer;
 
 /**
@@ -56,24 +57,24 @@ public class PresentationActivity extends AppCompatActivity {
         pointer = new GyroscopePointer(this, ConnectionManager.get(this));
 
         binding.btnNext.setOnClickListener(v -> {
-            send(Protocol.SLIDE_NEXT);
+            send(MessageParser.SLIDE_NEXT);
             slideNumber++;
             showSlideNumber();
         });
         binding.btnPrevious.setOnClickListener(v -> {
-            send(Protocol.SLIDE_PREVIOUS);
+            send(MessageParser.SLIDE_PREVIOUS);
             slideNumber = Math.max(1, slideNumber - 1);
             showSlideNumber();
         });
         binding.btnStart.setOnClickListener(v -> {
-            send(Protocol.SLIDE_START);
+            send(MessageParser.SLIDE_START);
             slideNumber = 1;
             showSlideNumber();
             startTimer();
         });
-        binding.btnBlackScreen.setOnClickListener(v -> send(Protocol.SLIDE_BLACK));
+        binding.btnBlackScreen.setOnClickListener(v -> send(MessageParser.SLIDE_BLACK));
         binding.btnEnd.setOnClickListener(v -> {
-            send(Protocol.SLIDE_END);
+            send(MessageParser.SLIDE_END);
             resetTimer();
         });
         setupPointerButton();
@@ -82,7 +83,7 @@ public class PresentationActivity extends AppCompatActivity {
     }
 
     private void send(String command) {
-        Remote.send(this, Protocol.slide(command));
+        Remote.send(this, MessageParser.slide(command));
     }
 
     /**

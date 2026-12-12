@@ -13,7 +13,6 @@ import com.farndone.android.R;
 import com.farndone.android.Settings;
 import com.farndone.android.services.KeepAliveService;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -98,13 +97,13 @@ public final class ConnectionManager {
     /** First pairing with the 6-digit code shown on the PC. */
     public void pair(String newHost, int newPort, String code) {
         stopRetrying();
-        open(newHost, newPort, Protocol.authWithCode(code, deviceName()));
+        open(newHost, newPort, MessageParser.authWithCode(code, deviceName()));
     }
 
     /** Reconnects to a PC paired before, with its saved token. */
     public void reconnect(SavedPc pc) {
         stopRetrying();
-        open(pc.host, pc.port, Protocol.authWithToken(pc.token, deviceName()));
+        open(pc.host, pc.port, MessageParser.authWithToken(pc.token, deviceName()));
     }
 
     /** Once per app launch: reconnects to the last PC used ("Pair once, reconnect automatically"). */
@@ -247,7 +246,7 @@ public final class ConnectionManager {
             setStatus(Status.DISCONNECTED);
             return;
         }
-        open(pc.host, pc.port, Protocol.authWithToken(pc.token, deviceName()));
+        open(pc.host, pc.port, MessageParser.authWithToken(pc.token, deviceName()));
     }
 
     private void stopRetrying() {
@@ -259,11 +258,9 @@ public final class ConnectionManager {
     // ----- Messages from the PC -----
 
     private void handleMessage(String text) {
-        JSONObject message;
-        try {
-            message = new JSONObject(text);
-        } catch (JSONException e) {
-            return; // not JSON: ignored
+        JSONObject message = MessageParser.parse(text);
+        if (message == null) {
+            return; // not one of our messages: ignored
         }
 
         switch (message.optString("t")) {
@@ -327,7 +324,7 @@ public final class ConnectionManager {
         public void run() {
             pingId++;
             pingSentAt = SystemClock.elapsedRealtime();
-            if (send(Protocol.ping(pingId))) {
+            if (send(MessageParser.ping(pingId))) {
                 mainThread.postDelayed(this, PING_EVERY_MS);
             }
         }
@@ -378,7 +375,7 @@ public final class ConnectionManager {
     }
 
     private static String deviceName() {
-        return Protocol.cleanDeviceName(Build.MODEL); // for example "Redmi Note 9 Pro"
+        return MessageParser.cleanDeviceName(Build.MODEL); // for example "Redmi Note 9 Pro"
     }
 
     // ----- OkHttp callbacks (background thread) -----

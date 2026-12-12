@@ -78,7 +78,7 @@ FarNDone/
 ## Technology Stack
 
 ### Mobile Client (`/android`)
-- **Language**: Java (Android SDK minSdk 26, targetSdk 35)
+- **Language**: Java (Android SDK minSdk 26, targetSdk 37)
 - **Architecture**: Single-responsibility Activities (exactly 6), ViewBinding, Material Components
 - **Networking**: OkHttp WebSocket client managed via a singleton `ConnectionManager`
 - **Vision & Sensors**: CameraX with Google ML Kit Barcode Scanning, Android `SensorManager`

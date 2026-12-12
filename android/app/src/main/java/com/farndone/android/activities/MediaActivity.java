@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.os.Bundle;
 import android.widget.TextView;
@@ -7,9 +7,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.farndone.android.R;
+import com.farndone.android.Settings;
 import com.farndone.android.databinding.ActivityMediaBinding;
 import com.farndone.android.network.ConnectionManager;
-import com.farndone.android.network.Protocol;
+import com.farndone.android.network.MessageParser;
 
 /**
  * PC volume, media keys (previous / play-pause / next) and the app settings.
@@ -33,12 +35,12 @@ public class MediaActivity extends AppCompatActivity {
         settings = new Settings(this);
 
         // The PC answers volume commands with the new volume: the bar follows by itself
-        binding.btnVolDown.setOnClickListener(v -> send(Protocol.MEDIA_VOLUME_DOWN));
-        binding.btnMute.setOnClickListener(v -> send(Protocol.MEDIA_MUTE));
-        binding.btnVolUp.setOnClickListener(v -> send(Protocol.MEDIA_VOLUME_UP));
-        binding.btnMediaPrevious.setOnClickListener(v -> send(Protocol.MEDIA_PREVIOUS));
-        binding.btnPlayPause.setOnClickListener(v -> send(Protocol.MEDIA_PLAY_PAUSE));
-        binding.btnMediaNext.setOnClickListener(v -> send(Protocol.MEDIA_NEXT));
+        binding.btnVolDown.setOnClickListener(v -> send(MessageParser.MEDIA_VOLUME_DOWN));
+        binding.btnMute.setOnClickListener(v -> send(MessageParser.MEDIA_MUTE));
+        binding.btnVolUp.setOnClickListener(v -> send(MessageParser.MEDIA_VOLUME_UP));
+        binding.btnMediaPrevious.setOnClickListener(v -> send(MessageParser.MEDIA_PREVIOUS));
+        binding.btnPlayPause.setOnClickListener(v -> send(MessageParser.MEDIA_PLAY_PAUSE));
+        binding.btnMediaNext.setOnClickListener(v -> send(MessageParser.MEDIA_NEXT));
 
         setupSettings();
     }
@@ -57,7 +59,7 @@ public class MediaActivity extends AppCompatActivity {
     }
 
     private void send(String command) {
-        Remote.send(this, Protocol.media(command));
+        Remote.send(this, MessageParser.media(command));
     }
 
     /** The PC's volume, "Muted", or "–" when not connected. */

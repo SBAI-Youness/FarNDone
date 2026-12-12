@@ -1,4 +1,4 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
@@ -9,11 +9,13 @@ import android.view.ViewConfiguration;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.farndone.android.R;
+import com.farndone.android.Settings;
 import com.farndone.android.databinding.ActivityTrackpadBinding;
 import com.farndone.android.gestures.ScrollConverter;
 import com.farndone.android.gestures.TrackpadGestures;
 import com.farndone.android.network.ConnectionManager;
-import com.farndone.android.network.Protocol;
+import com.farndone.android.network.MessageParser;
 
 /**
  * Turns the phone into a laptop touchpad: move, click, double click, drag, right click, scroll.
@@ -52,8 +54,8 @@ public class TrackpadActivity extends AppCompatActivity {
 
         setupTouchpad();
         setupScrollStrip();
-        binding.btnLeftClick.setOnClickListener(v -> Remote.send(this, Protocol.click(Protocol.LEFT, 1)));
-        binding.btnRightClick.setOnClickListener(v -> Remote.send(this, Protocol.click(Protocol.RIGHT, 1)));
+        binding.btnLeftClick.setOnClickListener(v -> Remote.send(this, MessageParser.click(MessageParser.LEFT, 1)));
+        binding.btnRightClick.setOnClickListener(v -> Remote.send(this, MessageParser.click(MessageParser.RIGHT, 1)));
     }
 
     @Override
@@ -141,7 +143,7 @@ public class TrackpadActivity extends AppCompatActivity {
                     int steps = stripScroller.toSteps(event.getY() - stripLastY, settings.isNaturalScrolling());
                     stripLastY = event.getY();
                     if (steps != 0) {
-                        Remote.send(this, Protocol.scroll(steps));
+                        Remote.send(this, MessageParser.scroll(steps));
                     }
                     break;
                 default:
@@ -155,22 +157,22 @@ public class TrackpadActivity extends AppCompatActivity {
     private final class SendToPc implements TrackpadGestures.Actions {
         @Override
         public void move(int dx, int dy) {
-            Remote.send(TrackpadActivity.this, Protocol.move(dx, dy));
+            Remote.send(TrackpadActivity.this, MessageParser.move(dx, dy));
         }
 
         @Override
         public void click(String button, int count) {
-            Remote.send(TrackpadActivity.this, Protocol.click(button, count));
+            Remote.send(TrackpadActivity.this, MessageParser.click(button, count));
         }
 
         @Override
         public void button(String button, boolean down) {
-            Remote.send(TrackpadActivity.this, Protocol.button(button, down));
+            Remote.send(TrackpadActivity.this, MessageParser.button(button, down));
         }
 
         @Override
         public void scroll(int steps) {
-            Remote.send(TrackpadActivity.this, Protocol.scroll(steps));
+            Remote.send(TrackpadActivity.this, MessageParser.scroll(steps));
         }
     }
 

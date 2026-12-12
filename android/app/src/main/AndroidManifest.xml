@@ -31,7 +31,7 @@
 
         <!-- First screen when the app opens -->
         <activity
-            android:name=".ConnectActivity"
+            android:name=".activities.ConnectActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -40,21 +40,21 @@
         </activity>
 
         <activity
-            android:name=".ScanQrActivity"
+            android:name=".activities.ScanQrActivity"
             android:exported="false" />
         <!-- adjustResize: the screen shrinks when the keyboard opens, instead of being covered -->
         <activity
-            android:name=".ManualCodeActivity"
+            android:name=".activities.ManualCodeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".TrackpadActivity"
+            android:name=".activities.TrackpadActivity"
             android:exported="false" />
         <activity
-            android:name=".PresentationActivity"
+            android:name=".activities.PresentationActivity"
             android:exported="false" />
         <activity
-            android:name=".MediaActivity"
+            android:name=".activities.MediaActivity"
             android:exported="false" />
 
         <!-- Keeps the app alive while connected and the screen is off -->

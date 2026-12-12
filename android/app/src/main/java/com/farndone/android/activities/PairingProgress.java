@@ -1,8 +1,9 @@
-package com.farndone.android;
+package com.farndone.android.activities;
 
 import android.app.Activity;
 import android.content.Intent;
 
+import com.farndone.android.R;
 import com.farndone.android.network.ConnectionManager;
 
 /**

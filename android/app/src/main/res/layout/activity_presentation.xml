@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:background="@color/background"
     android:orientation="vertical"
-    tools:context=".PresentationActivity">
+    tools:context=".activities.PresentationActivity">
 
     <!-- Everything except the bottom bar shares the same side margins -->
     <LinearLayout

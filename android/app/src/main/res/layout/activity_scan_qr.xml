@@ -12,7 +12,7 @@
     android:paddingHorizontal="20dp"
     android:paddingTop="32dp"
     android:paddingBottom="32dp"
-    tools:context=".ScanQrActivity">
+    tools:context=".activities.ScanQrActivity">
 
     <!-- Header: Back on the left, title centered on the screen -->
     <FrameLayout
