@@ -56,6 +56,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
 /* ---------- Logo (blue N, like the Connect screen) ---------- */
 .logo { font-weight: 700; font-size: 22px; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
 .logo span { color: var(--accent); }
+/* The image is 452x269. Inline (not flex) so "Far", "N", "Done" stay glued. Used in the top bar and the footer */
+.logo__mark { height: 22px; width: auto; vertical-align: middle; margin: -4px 8px 0 0; }
 
 /* ---------- Buttons: same styles as the app ---------- */
 .btn {
@@ -95,7 +97,10 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .topbar__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 96px 0 72px; }
+.hero { padding: 96px 0 72px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
+/* Text on the left, the big logo on the right (order puts it second in the grid) */
+.hero__text { order: -1; min-width: 0; }
+.hero__logo { width: clamp(200px, 26vw, 320px); height: auto; }
 .hero h1 { font-size: clamp(38px, 6.4vw, 72px); font-weight: 700; letter-spacing: -0.025em; max-width: 16ch; }
 .hero__lead { margin-top: 24px; font-size: clamp(17px, 2vw, 20px); max-width: 640px; }
 .hero__lead strong { color: var(--ink); font-weight: 600; }
@@ -500,7 +505,9 @@ code { font-family: var(--mono); font-size: 0.9em; }
   .lightbox__nav { top: auto; bottom: 16px; }
   .lightbox__figure img { max-height: calc(100dvh - 170px); }
   .section, .demo-band { padding: 64px 0; }
-  .hero { padding: 56px 0 48px; }
+  .hero { padding: 56px 0 48px; grid-template-columns: 1fr; gap: 32px; }
+  .hero__text { order: 0; }            /* phones: the logo goes back on top of the text */
+  .hero__logo { width: 140px; }
   .demo { grid-template-columns: 1fr; }
   .phone { order: -1; max-width: 280px; }
   .grid--3, .features, .grid--4 { grid-template-columns: 1fr; }
