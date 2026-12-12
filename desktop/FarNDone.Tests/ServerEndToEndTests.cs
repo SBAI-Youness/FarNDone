@@ -35,7 +35,7 @@ public class ServerEndToEndTests : IAsyncLifetime
     {
         _pairing = new PairingManager(_time);
         _devices = new DeviceRegistry(Path.Combine(_folder, "trusted_devices.json"), _time);
-        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio), _approver, _phones, "Fedora");
+        _context = new ServerContext(_pairing, _devices, new CommandDispatcher(_input, _audio, new FakeLaserPointer(_input.Actions)), _approver, _phones, "Fedora");
         // Port 0: the system picks a free port, so tests never fight over 8765
         _server = new FarNDoneServer(_context, IPAddress.Loopback, 0);
     }

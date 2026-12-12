@@ -14,7 +14,7 @@ public class CommandDispatcherTests
 
     public CommandDispatcherTests()
     {
-        _dispatcher = new CommandDispatcher(_input, _audio);
+        _dispatcher = new CommandDispatcher(_input, _audio, new FakeLaserPointer(_input.Actions));
     }
 
     [Theory]
@@ -25,6 +25,8 @@ public class CommandDispatcherTests
     [InlineData("""{"v":1,"t":"scroll","dy":-3}""", "scroll -3")]
     [InlineData("""{"v":1,"t":"key","code":"Escape","down":true}""", "key Escape down")]
     [InlineData("""{"v":1,"t":"text","s":"hello"}""", "text hello")]
+    [InlineData("""{"v":1,"t":"laser","on":true}""", "laser on")]
+    [InlineData("""{"v":1,"t":"laser","on":false}""", "laser off")]
     public void SimpleCommands_DoOneAction(string json, string expectedAction)
     {
         Assert.Null(Run(json));

@@ -32,6 +32,13 @@ public sealed class FakeInputInjector : IInputInjector
     private static string UpDown(bool down) => down ? "down" : "up";
 }
 
+/// <summary>Writes "laser on" / "laser off" in the same list as the mouse, so tests see the order of everything.</summary>
+public sealed class FakeLaserPointer(List<string> actions) : ILaserPointer
+{
+    public void Show() => actions.Add("laser on");
+    public void Hide() => actions.Add("laser off");
+}
+
 /// <summary>A volume that lives in two variables.</summary>
 public sealed class FakeAudioController : IAudioController
 {

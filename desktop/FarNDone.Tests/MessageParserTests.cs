@@ -80,6 +80,12 @@ public class MessageParserTests
     public void Pointer_DecimalsAreRounded() =>
         Assert.Equal(new PointerMessage(3, -2), ParseValid("""{"v":1,"t":"ptr","dx":2.7,"dy":-2.2}"""));
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Laser(bool on) =>
+        Assert.Equal(new LaserMessage(on), ParseValid($$"""{"v":1,"t":"laser","on":{{(on ? "true" : "false")}}}"""));
+
     [Fact]
     public void Ping() =>
         Assert.Equal(new PingMessage(42), ParseValid("""{"v":1,"t":"ping","id":42}"""));
@@ -154,6 +160,8 @@ public class MessageParserTests
     [InlineData("""{"v":1,"t":"media","cmd":"shutdown"}""")]
     [InlineData("""{"v":1,"t":"slide","cmd":"delete"}""")]
     [InlineData("""{"v":1,"t":"ptr","dx":501,"dy":0}""")]
+    [InlineData("""{"v":1,"t":"laser"}""")]                  // "on" missing
+    [InlineData("""{"v":1,"t":"laser","on":1}""")]           // a number is not true/false
     [InlineData("""{"v":1,"t":"ping","id":-1}""")]
     [InlineData("""{"v":1,"t":"ping","id":{"a":{"b":{"c":{"d":1}}}}}""")] // too deeply nested
     public void InvalidMessages_AreRefused(string json)

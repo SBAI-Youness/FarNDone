@@ -41,4 +41,7 @@ public sealed record SlideMessage(SlideCommand Command) : ClientMessage;
 /// <summary>Laser pointer movement from the phone's gyroscope.</summary>
 public sealed record PointerMessage(int Dx, int Dy) : ClientMessage;
 
+/// <summary>The laser pointer button was pressed (On = true) or released: show or hide the red dot.</summary>
+public sealed record LaserMessage(bool On) : ClientMessage;
+
 public sealed record PingMessage(int Id) : ClientMessage;

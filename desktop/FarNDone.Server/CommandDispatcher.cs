@@ -12,11 +12,13 @@ public sealed class CommandDispatcher
 {
     private readonly IInputInjector _input;
     private readonly IAudioController _audio;
+    private readonly ILaserPointer _laser;
 
-    public CommandDispatcher(IInputInjector input, IAudioController audio)
+    public CommandDispatcher(IInputInjector input, IAudioController audio, ILaserPointer laser)
     {
         _input = input;
         _audio = audio;
+        _laser = laser;
     }
 
     /// <summary>Runs the message. Returns a JSON reply for the phone, or null when there is nothing to answer.</summary>
@@ -31,6 +33,17 @@ public sealed class CommandDispatcher
             case PointerMessage pointer:
                 // The laser pointer moves the cursor, like the trackpad, but from the gyroscope
                 _input.MoveMouse(pointer.Dx, pointer.Dy);
+                return null;
+
+            case LaserMessage laser:
+                if (laser.On)
+                {
+                    _laser.Show();
+                }
+                else
+                {
+                    _laser.Hide();
+                }
                 return null;
 
             case ClickMessage click:
