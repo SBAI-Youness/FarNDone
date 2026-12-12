@@ -8,14 +8,18 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.farndone.android.databinding.ActivityMediaBinding;
+import com.farndone.android.network.ConnectionManager;
+import com.farndone.android.network.Protocol;
 
 /**
- * PC volume, media keys (previous / play-pause / next) and app settings.
- * For now only the interface: buttons and settings are wired up in a later step.
+ * PC volume, media keys (previous / play-pause / next) and the app settings.
  */
 public class MediaActivity extends AppCompatActivity {
 
     private ActivityMediaBinding binding;
+    private ConnectionManager connection;
+    private Settings settings;
+    private final ConnectionManager.Listener listener = this::showVolume;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,18 +29,76 @@ public class MediaActivity extends AppCompatActivity {
 
         SystemBars.setup(this, binding.root, binding.bottomNav.getRoot(), false);
         BottomNav.setup(this, binding.bottomNav, BottomNav.MEDIA);
+        connection = ConnectionManager.get(this);
+        settings = new Settings(this);
 
-        // TODO (media step): real PC volume from the PC, and settings saved in SharedPreferences.
-        // Sample values for now, so the screen looks like the design.
-        showVolume(60);
-        binding.tvCursorSpeed.setText(R.string.speed_medium);
-        showOnOff(binding.tvNaturalScrolling, true);
-        showOnOff(binding.tvKeepConnected, true);
+        // The PC answers volume commands with the new volume: the bar follows by itself
+        binding.btnVolDown.setOnClickListener(v -> send(Protocol.MEDIA_VOLUME_DOWN));
+        binding.btnMute.setOnClickListener(v -> send(Protocol.MEDIA_MUTE));
+        binding.btnVolUp.setOnClickListener(v -> send(Protocol.MEDIA_VOLUME_UP));
+        binding.btnMediaPrevious.setOnClickListener(v -> send(Protocol.MEDIA_PREVIOUS));
+        binding.btnPlayPause.setOnClickListener(v -> send(Protocol.MEDIA_PLAY_PAUSE));
+        binding.btnMediaNext.setOnClickListener(v -> send(Protocol.MEDIA_NEXT));
+
+        setupSettings();
     }
 
-    private void showVolume(int percent) {
-        binding.tvVolumePercent.setText(getString(R.string.media_volume_percent, percent));
-        binding.progressVolume.setProgress(percent);
+    @Override
+    protected void onStart() {
+        super.onStart();
+        connection.addListener(listener);
+        showVolume();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        connection.removeListener(listener);
+    }
+
+    private void send(String command) {
+        Remote.send(this, Protocol.media(command));
+    }
+
+    /** The PC's volume, "Muted", or "–" when not connected. */
+    private void showVolume() {
+        int volume = connection.getVolume();
+        boolean known = connection.getStatus() == ConnectionManager.Status.CONNECTED && volume >= 0;
+
+        if (!known) {
+            binding.tvVolumePercent.setText(R.string.media_volume_unknown);
+            binding.progressVolume.setProgress(0);
+        } else if (connection.isMuted()) {
+            binding.tvVolumePercent.setText(R.string.media_volume_muted);
+            binding.progressVolume.setProgress(0);
+        } else {
+            binding.tvVolumePercent.setText(getString(R.string.media_volume_percent, volume));
+            binding.progressVolume.setProgress(volume);
+        }
+    }
+
+    /** Each setting row is tapped to change it; the new value is saved at once. */
+    private void setupSettings() {
+        showSettings();
+        binding.rowCursorSpeed.setOnClickListener(v -> {
+            settings.setCursorSpeed(settings.getCursorSpeed().next());
+            showSettings();
+        });
+        binding.rowNaturalScrolling.setOnClickListener(v -> {
+            settings.setNaturalScrolling(!settings.isNaturalScrolling());
+            showSettings();
+        });
+        binding.rowKeepConnected.setOnClickListener(v -> {
+            settings.setKeepConnected(!settings.isKeepConnected());
+            connection.settingsChanged(); // starts or stops the background service now
+            showSettings();
+        });
+    }
+
+    private void showSettings() {
+        binding.tvCursorSpeed.setText(settings.getCursorSpeed().label);
+        showOnOff(binding.tvNaturalScrolling, settings.isNaturalScrolling());
+        showOnOff(binding.tvKeepConnected, settings.isKeepConnected());
     }
 
     /** "On" = blue and semi-bold, "Off" = grey and regular (as in the design). */

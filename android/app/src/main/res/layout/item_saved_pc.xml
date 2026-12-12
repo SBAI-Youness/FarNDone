@@ -28,6 +28,6 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:textSize="15sp"
-        tools:text="@string/pc_online"
+        tools:text="@string/pc_connected"
         tools:textColor="@color/accent" />
 </LinearLayout>
