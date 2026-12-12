@@ -52,12 +52,25 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 ### 2. Open the port in the firewall
 
-The phone connects to the PC on port **8765**. RHEL-based distributions' firewall blocks it by default:
+The phone connects to the PC on port **8765**. If a firewall is on, it blocks this port by default,
+and the phone shows "No route to host" or keeps saying "Connecting". The command depends on the firewall your distribution uses.
+
+**firewalld** (Fedora, RHEL, CentOS, openSUSE):
 
 ```bash
 sudo firewall-cmd --add-port=8765/tcp --permanent
 sudo firewall-cmd --reload
 ```
+
+**ufw** (Ubuntu, Debian, Linux Mint, Omarchy and other Arch-based distributions):
+
+```bash
+sudo ufw allow 8765/tcp
+sudo ufw status            # "8765/tcp  ALLOW" should be in the list
+```
+
+> Not sure which one you have? Run `systemctl is-active firewalld ufw`. The one that says `active` is your firewall.
+> If neither is active, there is nothing to open.
 
 ### 3. Run the app
 
