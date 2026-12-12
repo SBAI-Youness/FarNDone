@@ -415,6 +415,8 @@ Because the desktop server has the capability to inject operating system input a
 
 1. **Unauthenticated Socket Policy**:
    - Any message received on an unauthenticated socket other than `"auth"` or `"ping"` causes the server to **immediately terminate the connection**.
+   - A new connection has **10 seconds** to send its `"auth"`. After that it is closed, even if it keeps sending `"ping"`. A phone that sent the right code and is waiting for the owner to click Allow is not affected.
+   - When a phone disconnects for any reason, the PC **releases every mouse button and key it was still holding** (for example during a drag), so nothing stays pressed.
 2. **Rate Limiting & Lockout**:
    - After 5 wrong pairing codes in a row, the server enters a 60-second cooldown period, rejecting all code-based pairing attempts (even the right code) with `"reason":"tooManyAttempts"`.
    - A new code is generated when the lock starts, so the guesses already made are worthless. The counter restarts from zero after a success or after the lock.
