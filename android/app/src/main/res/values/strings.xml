@@ -14,7 +14,7 @@
     <string name="connect_bluetooth">Bluetooth</string>
     <string name="connect_saved_pcs">Saved PCs</string>
     <string name="connect_no_saved_pcs">No saved PCs yet. Tap Scan QR code to pair with your PC.</string>
-    <string name="connect_nearby_hint">Tap a saved PC to reconnect. Long press to forget it.</string>
+    <string name="connect_nearby_hint">Tap a saved PC to reconnect. Tap Remove to forget it.</string>
     <string name="pc_connected">Connected</string>
     <string name="pc_connecting">Connecting…</string>
     <string name="pc_tap_to_connect">Tap to connect</string>

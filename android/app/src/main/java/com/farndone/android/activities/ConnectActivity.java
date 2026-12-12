@@ -115,10 +115,6 @@ public class ConnectActivity extends AppCompatActivity {
             item.tvPcName.setText(pc.name);
             showStatus(item, pc);
             item.getRoot().setOnClickListener(v -> onPcTapped(pc));
-            item.getRoot().setOnLongClickListener(v -> {
-                askToForget(pc);
-                return true;
-            });
             item.btnRemove.setOnClickListener(v -> askToForget(pc));
             binding.listSavedPcs.addView(item.getRoot());
         }
@@ -136,7 +132,7 @@ public class ConnectActivity extends AppCompatActivity {
         }
     }
 
-    /** Long press: forget this PC. To use it again, pair again with a new code. */
+    /** Remove button: forget this PC. To use it again, pair again with a new code. */
     private void askToForget(SavedPc pc) {
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.forget_pc_title, pc.name))
