@@ -264,6 +264,12 @@
     });
   });
 
+  document.querySelectorAll("[data-remove]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      toast("Removed Fedora (Youness) from saved PCs");
+    });
+  });
+
   /* =====================================================================
      6. Slides tab: clicker, timer, black screen, laser pointer
      ===================================================================== */
