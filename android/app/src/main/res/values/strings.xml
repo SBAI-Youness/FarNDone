@@ -23,6 +23,7 @@
     <string name="forget_pc_title">Forget %1$s?</string>
     <string name="forget_pc_message">To use this PC again, you will need to pair with a new code.</string>
     <string name="forget_pc_confirm">Forget</string>
+    <string name="remove_pc">Remove</string>
 
     <!-- Shared -->
     <string name="back">Back</string>
