@@ -85,6 +85,17 @@
         <item name="rippleColor">@color/border</item>
     </style>
 
+    <!-- White with a red border and red text ("Remove") -->
+    <style name="FarNDone.Button.Outlined.Danger" parent="FarNDone.Button.Outlined">
+        <item name="backgroundTint">@color/white</item>
+        <item name="android:textColor">@color/danger</item>
+        <item name="strokeColor">@color/danger</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
     <!-- "Back" at the top left of a screen: small outlined button -->
     <style name="FarNDone.Button.Back" parent="FarNDone.Button.Outlined">
         <item name="android:minWidth">0dp</item>

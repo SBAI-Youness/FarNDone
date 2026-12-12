@@ -30,4 +30,12 @@
         android:textSize="15sp"
         tools:text="@string/pc_connected"
         tools:textColor="@color/accent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRemove"
+        style="@style/FarNDone.Button.Outlined.Danger"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginStart="12dp"
+        android:text="@string/remove_pc" />
 </LinearLayout>

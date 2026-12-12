@@ -119,6 +119,7 @@ public class ConnectActivity extends AppCompatActivity {
                 askToForget(pc);
                 return true;
             });
+            item.btnRemove.setOnClickListener(v -> askToForget(pc));
             binding.listSavedPcs.addView(item.getRoot());
         }
 
