@@ -235,13 +235,11 @@
      5. Connect tab: transport switch and saved PCs
      ===================================================================== */
 
+  // Like the real app: Wi-Fi always stays on, and Bluetooth only explains itself
   document.querySelectorAll("[data-transport]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-transport]").forEach(function (b) { b.classList.toggle("is-on", b === btn); });
       const bluetooth = btn.dataset.transport === "bluetooth";
-      // Same JSON messages, only the pipe changes
-      $("wireLabel").textContent = bluetooth ? "Bluetooth RFCOMM" : "ws://pc:8765/ws";
-      toast(bluetooth ? "Same messages, sent over Bluetooth" : "Same messages, sent over Wi-Fi");
+      toast(bluetooth ? "Bluetooth is planned. For now, FarNDone uses Wi-Fi" : "Messages are sent over Wi-Fi");
     });
   });
 
