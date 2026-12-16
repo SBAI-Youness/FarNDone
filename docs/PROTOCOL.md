@@ -7,7 +7,7 @@ This document specifies the communication protocol between the FarNDone Android 
 ## 1. Overview & Transport
 
 - **Primary Transport**: WebSocket over TCP (`ws://<pc-ip>:<port>/ws`), port `8765` by default.
-- **Secondary Transport**: Bluetooth RFCOMM (utilizing the identical JSON message structures).
+- **Planned Transport**: Bluetooth RFCOMM, with the same JSON messages. Not implemented yet: WebSocket is the only transport today.
 - **Encoding**: UTF-8 encoded text frames, containing exactly one JSON object per WebSocket frame.
 - **Design Philosophy**: Minimal payload size, low transmission latency, strictly validated inputs, and human-readable field names for easy debugging, testing, and audits.
 

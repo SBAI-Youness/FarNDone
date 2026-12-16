@@ -28,7 +28,7 @@
 
 1. **Secure Pairing & Connection**:
    - Pair quickly using a QR code scanned via CameraX + ML Kit, or enter PC address, port, and a 6-digit one-time PIN manually.
-   - Wi-Fi transport (raw WebSocket) by default, with an architecture designed to support Bluetooth as a secondary transport.
+   - Wi-Fi transport (raw WebSocket). Bluetooth is planned.
    - PC user approval prompt with SHA-256 hashed persistent device tokens for seamless reconnection.
 2. **Trackpad & Scrolling**:
    - Smooth relative cursor movement batched at ~60 FPS (~16 ms).

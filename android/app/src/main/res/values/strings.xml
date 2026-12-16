@@ -32,7 +32,7 @@
     <string name="scan_title">Scan QR code</string>
     <string name="scan_camera_placeholder">Camera preview</string>
     <string name="scan_instruction_title">Point the camera at the QR code</string>
-    <string name="scan_instruction_body">Open FarNDone on your PC, then scan the code shown in its window. Keep both devices on the same Wi-Fi, or turn Bluetooth on.</string>
+    <string name="scan_instruction_body">Open FarNDone on your PC, then scan the code shown in its window. Keep both devices on the same Wi-Fi.</string>
     <string name="scan_looking">Looking for a code…</string>
     <string name="scan_enter_manually">Enter code manually</string>
     <string name="scan_camera_denied">The camera is needed to scan the code. You can also enter the code manually.</string>

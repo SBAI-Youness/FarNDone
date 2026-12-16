@@ -254,7 +254,7 @@ At first launch the app asks for:
 
 - **Camera**, to scan the QR code. You can refuse and type the code instead.
 - **Notifications**, to keep the connection alive while the screen is off.
-- **Nearby devices**, only if you use Bluetooth.
+- **Local network**, on Android 17 and newer, to reach the PC over Wi-Fi. The phone can't connect without it.
 
 ---
 
