@@ -4,7 +4,7 @@ namespace FarNDone.Desktop.Services;
 
 /// <summary>
 /// A volume that lives in memory and is written to the console.
-/// Used until the real version for this system is written.
+/// Used on systems that are not supported (neither Linux nor Windows).
 /// </summary>
 public sealed class LoggingAudioController : IAudioController
 {

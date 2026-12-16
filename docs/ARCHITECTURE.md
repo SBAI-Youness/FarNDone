@@ -80,7 +80,7 @@ FarNDone.Desktop (Avalonia UI & Entry Point)
   │     └── Zero dependencies on other projects
   │
   └── FarNDone.Tests (xUnit Tests)
-        └── References: FarNDone.Core, FarNDone.Server, FarNDone.Platform.Linux
+        └── References: FarNDone.Core, FarNDone.Server, FarNDone.Platform.Linux, FarNDone.Platform.Windows
 ```
 
 ### Dependency Rules:
@@ -99,6 +99,7 @@ FarNDone.Desktop (Avalonia UI & Entry Point)
 4. **`FarNDone.Platform.Windows`**:
    - `WindowsInputInjector`: Uses Win32 P/Invoke to call `SendInput` for smooth mouse and keyboard injection.
    - `WindowsAudioController`: Controls master volume using Windows CoreAudio APIs via NAudio.
+   - `WindowsLaserPointer`: Draws the red laser dot as a small round window that stays on top and lets clicks through.
 5. **`FarNDone.Desktop` (Avalonia UI)**:
    - Application entry point.
    - **Crucial Rule**: Platform resolution happens **ONLY** here at startup:
