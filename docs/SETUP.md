@@ -83,16 +83,125 @@ dotnet run --project FarNDone.Desktop
 The window shows a QR code, the PC's address, the port and a 6-digit code.
 The code changes every 2 minutes and after each use.
 
+### Build a version that runs without installing .NET
+
+```bash
+cd desktop
+dotnet publish FarNDone.Desktop -c Release -r linux-x64 --self-contained -o publish/linux
+```
+
+Copy the whole `publish/linux` folder to the other PC and start it there:
+
+```bash
+./FarNDone.Desktop        # "Permission denied"? Run: chmod +x FarNDone.Desktop
+```
+
+That PC still needs steps 1 and 2 (`/dev/uinput` and the firewall).
+For a PC with an ARM processor, replace `linux-x64` with `linux-arm64`.
+
 ---
 
 ## Desktop on Windows
 
-**Not available yet.**
+Tested on Windows 10 (64-bit). No special permission is needed for the mouse and keyboard.
 
-<!-- 
-The Windows code is written (mouse and keyboard with `SendInput`, volume with Core Audio),
-but it hasn't been tested on a real Windows PC. This section will be completed once it has been.
- -->
+### 1. Run the app
+
+```powershell
+cd desktop
+dotnet run --project FarNDone.Desktop
+```
+
+### 2. Allow it in the firewall
+
+The first time, Windows asks whether FarNDone can use the network. Tick your type of network (usually **Private**) and click **Allow access**. Without this, the phone can't reach the PC.
+
+### Build a version that runs without installing .NET
+
+This also works from Linux:
+
+```bash
+cd desktop
+dotnet publish FarNDone.Desktop -c Release -r win-x64 --self-contained -o publish/windows
+```
+
+Copy the whole `publish/windows` folder to the Windows PC and open `FarNDone.Desktop.exe`.
+
+> Windows doesn't let a normal app control programs running as administrator,
+> the "Do you want to allow this app…" screen or the lock screen. The cursor may stop responding there.
+
+---
+
+## Desktop in a virtual machine
+
+FarNDone can run inside a Windows or Linux VM. The phone then controls **the VM**, not the PC it runs on.
+
+First set up the app **inside the VM**, following [Desktop on Windows](#desktop-on-windows) or
+[Desktop on Linux](#desktop-on-linux), including the firewall step.
+The standalone version is handy here: copy the folder into the VM, with no .NET to install.
+
+Then the phone has to reach the VM. By default a VM uses **NAT**: its address (like `192.168.232.138`
+or `10.0.2.15`) only exists inside your PC, so the phone says "Cannot reach your PC". Choose one solution:
+
+| Solution | Needs | Good for |
+|---|---|---|
+| **A. Bridged network** | A normal Wi-Fi or a network cable | Using the QR code, like on a real PC |
+| **B. USB cable** | The phone plugged in, with USB debugging on | Hotspots and school networks, where bridged mode often fails |
+
+### A. Bridged network
+
+The VM gets its own address on your network, like a separate PC.
+
+1. Change the network mode:
+   - **VMware:** **VM → Settings → Network Adapter → Bridged**. Also tick **Replicate physical network connection state**.
+   - **VirtualBox:** **Settings → Network → Attached to: Bridged Adapter**, then choose your Wi-Fi or Ethernet card.
+2. Restart FarNDone in the VM, so it shows its new address. It should look like the phone's address, for example both start with `192.168.1.`.
+3. Put the phone on the same network and scan the QR code.
+
+> **Windows VM:** Windows sees a new network, often as **Public**, so the firewall may block the phone again.
+> Open **Settings → Network & Internet → Ethernet**, click the network and choose **Private**. Then check that
+> FarNDone is ticked for **Private** in **Allow an app through Windows Firewall**.
+
+If the address doesn't change or the phone still can't connect, the network probably blocks bridged mode. Use the USB cable.
+
+### B. USB cable
+
+The phone sends its messages through the cable to your PC, and your PC passes them on to the VM:
+
+```
+phone (127.0.0.1:8765) ── USB ──► your PC (127.0.0.1:18765) ──► VM (port 8765)
+```
+
+Run these commands on **your PC, not in the VM**. The phone must be listed by `adb devices`
+(see [Turn on USB debugging](#1-turn-on-usb-debugging)).
+
+**1. Your PC → the VM**
+
+- **VMware**, on a Linux PC: install `socat`, then run this with the address shown in the VM's FarNDone window. Leave it open.
+
+  ```bash
+  socat TCP-LISTEN:18765,bind=127.0.0.1,fork,reuseaddr TCP:<vm-address>:8765
+  ```
+
+- **VirtualBox** with NAT: `socat` isn't needed. Open **Settings → Network → Port Forwarding** and add a rule:
+  protocol `TCP`, host IP `127.0.0.1`, host port `18765`, guest port `8765`. Leave the guest IP empty.
+
+**2. The phone → your PC**
+
+```bash
+adb reverse tcp:8765 tcp:18765
+```
+
+Run it again each time you unplug the phone.
+
+**3. Connect.** On the phone, tap **Scan QR code**, then **Enter code manually**. The QR code doesn't work here,
+because it contains the VM's own address. Type:
+
+- Address: **`127.0.0.1`**
+- Port: `8765`
+- Code: the one shown in the VM's FarNDone window
+
+When you're done, remove the tunnel with `adb reverse --remove tcp:8765` and stop `socat` with `Ctrl+C`.
 
 ---
 
@@ -185,8 +294,10 @@ Next time, just tap the PC in the **Saved PCs** list. No code is needed.
 | Problem | Solution |
 |---|---|
 | The phone can't reach the PC | Check both are on the same Wi-Fi and that port 8765 is open. Guest and university networks often block devices from seeing each other. |
-| Connected, but the cursor doesn't move | `/dev/uinput` permission: the PC window shows a yellow bar saying so. Redo Linux step 1 and log out and back in. |
-| Text typed from the phone comes out wrong (`a` becomes `q`) | Text typing assumes a US QWERTY keyboard layout for now. Slides, arrows and media keys work on every layout. |
+| The phone can't reach FarNDone in a virtual machine | The VM uses NAT. See [Desktop in a virtual machine](#desktop-in-a-virtual-machine). |
+| Linux: connected, but the cursor doesn't move | `/dev/uinput` permission: the PC window shows a yellow bar saying so. Redo Linux step 1 and log out and back in. |
+| Linux: text typed from the phone comes out wrong (`a` becomes `q`) | Text typing assumes a US QWERTY keyboard layout for now. Slides, arrows and media keys work on every layout. |
+| Windows: the cursor doesn't move over one program | That program is running as administrator. Restart it normally. |
 | "Wrong code" or "Code expired" | Use the code currently shown on the PC. It changes every 2 minutes. |
 | "Too many attempts" | Wait 1 minute after 5 wrong codes. |
 | `INSTALL_FAILED_USER_RESTRICTED` | Xiaomi phone: turn on **Install via USB** and tap **Install** on the popup. |

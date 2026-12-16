@@ -10,6 +10,9 @@ using FarNDone.Desktop.Views;
 using FarNDone.Platform.Linux.Audio;
 using FarNDone.Platform.Linux.Input;
 using FarNDone.Platform.Linux.Pointer;
+using FarNDone.Platform.Windows.Audio;
+using FarNDone.Platform.Windows.Input;
+using FarNDone.Platform.Windows.Pointer;
 using FarNDone.Server;
 using FarNDone.Server.Security;
 
@@ -90,29 +93,35 @@ public partial class App : Application
             }
         }
 
-        // The Windows version is not written yet
-        string warning = OperatingSystem.IsWindows()
-            ? "Mouse, keyboard and volume control are not available on Windows yet."
-            : "This system is not supported: mouse, keyboard and volume control are disabled.";
-        return (new LoggingInputInjector(), new LoggingAudioController(), warning);
+        if (OperatingSystem.IsWindows())
+        {
+            return (new WindowsInputInjector(), new WindowsAudioController(), null);
+        }
+
+        return (new LoggingInputInjector(), new LoggingAudioController(),
+                "This system is not supported: mouse, keyboard and volume control are disabled.");
     }
 
     /// <summary>
-    /// The red laser dot. On Linux it is drawn with X11; Wayland desktops do not let an app
+    /// The red laser dot. On Windows it is a small window; on Linux it is drawn with X11. Wayland desktops do not let an app
     /// draw above the others or hide the cursor, so there the gyroscope only moves the normal cursor.
     /// </summary>
     private static ILaserPointer CreateLaserPointer()
     {
-        if (OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("XDG_SESSION_TYPE") != "wayland")
+        try
         {
-            try
+            if (OperatingSystem.IsWindows())
+            {
+                return new WindowsLaserPointer();
+            }
+            if (OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("XDG_SESSION_TYPE") != "wayland")
             {
                 return new X11LaserPointer();
             }
-            catch (Exception error) when (error is InvalidOperationException or DllNotFoundException)
-            {
-                Console.WriteLine($"[laser] red dot not available: {error.Message}");
-            }
+        }
+        catch (Exception error) when (error is InvalidOperationException or DllNotFoundException)
+        {
+            Console.WriteLine($"[laser] red dot not available: {error.Message}");
         }
         return new LoggingLaserPointer();
     }

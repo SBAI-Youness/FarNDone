@@ -4,4 +4,14 @@
     <ProjectReference Include="..\FarNDone.Core\FarNDone.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The Windows volume (Core Audio). Only the "Wasapi" part of NAudio, not the whole library -->
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The tests may use the "internal" helpers (key codes, event building, volume steps) -->
+    <InternalsVisibleTo Include="FarNDone.Tests" />
+  </ItemGroup>
+
 </Project>

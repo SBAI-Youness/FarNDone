@@ -4,7 +4,7 @@ namespace FarNDone.Desktop.Services;
 
 /// <summary>
 /// A mouse and keyboard that only write what they would do in the console.
-/// Used on systems where the real version is not written yet:
+/// Used when the real version cannot run (no /dev/uinput permission, unsupported system):
 /// the whole app still works, and you can see every command arrive.
 /// </summary>
 public sealed class LoggingInputInjector : IInputInjector

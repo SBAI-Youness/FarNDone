@@ -61,3 +61,6 @@ ehthumbs.db
 # Prevent accidental commits of pairing secrets or local device databases
 trusted_devices.json
 *.token
+
+# Output of "dotnet publish" (docs/SETUP.md)
+desktop/publish/
