@@ -250,10 +250,10 @@ adb push app/build/outputs/apk/debug/app-debug.apk /sdcard/Download/
 
 ### 4. Permissions
 
-At first launch the app asks for:
+The app asks for each permission when it needs it:
 
 - **Camera**, to scan the QR code. You can refuse and type the code instead.
-- **Notifications**, to keep the connection alive while the screen is off.
+- **Notifications**, on Android 13 and newer, to show that the phone is connected. You can refuse: the remote still works.
 - **Local network**, on Android 17 and newer, to reach the PC over Wi-Fi. The phone can't connect without it.
 
 ---

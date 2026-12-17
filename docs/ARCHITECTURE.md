@@ -143,6 +143,7 @@ app/src/main/java/com/farndone/android/
 │   ├── SystemBars.java            # Edge-to-edge layout under the status and navigation bars
 │   ├── PairingProgress.java       # Pairing status messages shared by the QR and manual screens
 │   ├── LocalNetworkPermission.java # Asks for the "local network" permission (Android 17+)
+│   ├── NotificationPermission.java # Asks to show the "connected" notification (Android 13+)
 │   └── Remote.java                # Sends a command, or tells the user why nothing happened
 │
 ├── network/
