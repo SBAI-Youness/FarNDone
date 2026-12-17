@@ -28,7 +28,7 @@
 
 1. **Secure Pairing & Connection**:
    - Pair quickly using a QR code scanned via CameraX + ML Kit, or enter PC address, port, and a 6-digit one-time PIN manually.
-   - Wi-Fi transport (raw WebSocket) by default, with an architecture designed to support Bluetooth as a secondary transport.
+   - Wi-Fi transport (raw WebSocket). Bluetooth is planned.
    - PC user approval prompt with SHA-256 hashed persistent device tokens for seamless reconnection.
 2. **Trackpad & Scrolling**:
    - Smooth relative cursor movement batched at ~60 FPS (~16 ms).
@@ -78,7 +78,7 @@ FarNDone/
 ## Technology Stack
 
 ### Mobile Client (`/android`)
-- **Language**: Java (Android SDK minSdk 26, targetSdk 35)
+- **Language**: Java (Android SDK minSdk 26, targetSdk 37)
 - **Architecture**: Single-responsibility Activities (exactly 6), ViewBinding, Material Components
 - **Networking**: OkHttp WebSocket client managed via a singleton `ConnectionManager`
 - **Vision & Sensors**: CameraX with Google ML Kit Barcode Scanning, Android `SensorManager`
@@ -101,3 +101,21 @@ FarNDone/
 - [Protocol Specification (PROTOCOL.md)](docs/PROTOCOL.md): Exact message formats, ranges, handshake sequences, and error codes.
 - [System Architecture (ARCHITECTURE.md)](docs/ARCHITECTURE.md): Component diagrams, OS abstraction layers, and threading model.
 - [Contribution Guidelines (CONTRIBUTING.md)](CONTRIBUTING.md): Git branch conventions, conventional commits, and peer review policy.
+
+---
+
+## Contributors
+
+A big thank you to everyone who has given their time and ideas to FarNDone!
+
+<a href="https://github.com/SBAI-Youness/FarNDone/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=SBAI-Youness/FarNDone" alt="FarNDone contributors" />
+</a>
+
+---
+
+## License
+
+FarNDone is free and open source, under the [GNU General Public License v3.0](LICENSE).
+
+You can use it, study it, change it, and share it. If you share your own version, it must stay open source under the same license.
