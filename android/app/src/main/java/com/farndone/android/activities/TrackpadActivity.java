@@ -30,6 +30,7 @@ public class TrackpadActivity extends AppCompatActivity {
     private ConnectionManager connection;
     private Settings settings;
     private final ConnectionManager.Listener listener = this::showBadge;
+    private final NotificationPermission notificationPermission = new NotificationPermission(this);
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private TrackpadGestures gestures;
@@ -68,6 +69,11 @@ public class TrackpadActivity extends AppCompatActivity {
 
         connection.addListener(listener);
         showBadge();
+
+        // Only the "Keep connected" service shows a notification
+        if (settings.isKeepConnected()) {
+            notificationPermission.askIfNeeded();
+        }
     }
 
     @Override
